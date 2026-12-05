@@ -19,12 +19,13 @@ const env = {
 };
 
 function git(args, opts = {}) {
-  return execFileSync('git', args, {
+  const out = execFileSync('git', args, {
     encoding: 'utf8',
     env,
     timeout: opts.timeout ?? TIMEOUT_MS,
     stdio: opts.stdio ?? 'pipe',
-  }).trim();
+  });
+  return (out || '').trim();
 }
 
 const msgArg = process.argv.slice(2).join(' ').trim();
