@@ -1,0 +1,30 @@
+---
+import { getEntry } from 'astro:content';
+import EditorialArticleLayout from '@layouts/EditorialArticleLayout.astro';
+
+export async function getStaticPaths() {
+  return [
+    { params: { slug: 'speed-test' }, props: { entryId: 'lab-speed-test', crumb: '测速指南' } },
+    { params: { slug: 'latency' }, props: { entryId: 'lab-latency', crumb: '节点延迟' } },
+    { params: { slug: 'packet-loss' }, props: { entryId: 'lab-packet-loss', crumb: '丢包率与 MTR' } },
+    { params: { slug: 'methodology' }, props: { entryId: 'lab-methodology', crumb: '评测方法论' } },
+  ];
+}
+
+const { entryId, crumb } = Astro.props;
+const entry = await getEntry('knowledge', entryId);
+if (!entry) throw new Error(`Missing lab entry: ${entryId}`);
+const { Content, headings } = await entry.render();
+---
+
+<EditorialArticleLayout
+  {...entry.data}
+  headings={headings}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '网络实验室', href: '/lab/' },
+    { name: crumb, href: Astro.url.pathname },
+  ]}
+>
+  <Content />
+</EditorialArticleLayout>

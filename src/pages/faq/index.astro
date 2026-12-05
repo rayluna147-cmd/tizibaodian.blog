@@ -1,0 +1,88 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema, buildFaqSchema } from '@utils/seo';
+
+const FAQS = [
+  {
+    q: '机场和传统海外商业 VPN 最大的区别是什么？',
+    a: '传统 VPN 多采用自研封闭客户端与海外公网直连，分流能力弱且易受晚高峰出口波动影响；机场则提供标准代理订阅链接，配合开源规则客户端（如 Clash Verge Rev、Shadowrocket、sing-box）实现国内直连、海外走 BGP 中转或 IEPL/IPLC 专线的高效体验。',
+  },
+  {
+    q: '新手第一次购买机场，为什么强烈建议先月付？',
+    a: '跨境线路和本地宽带运营商存在明显地域匹配差异，且商家运维状态动态变化。月付能以最低试错成本验证晚间 20:30–22:30 的真实流畅度，避免大额年付带来的沉没成本。',
+  },
+  {
+    q: 'IPLC 和 IEPL 专线有什么区别？日常使用感受一样吗？',
+    a: '两者均为不经过普通民用公网国际出口的运营商跨境私有电路，延迟与晚高峰抗丢包能力处于同一顶级水准。IEPL 是基于二层以太网的现代化演进形态，扩容更灵活，是目前绝大多数高端专线机场的主力方案。',
+  },
+  {
+    q: '原生 IP 等于住宅 IP 吗？',
+    a: '不等于。原生 IP 仅说明 IP 的 WHOIS 注册地与机房物理所在地一致，它仍可能属于数据中心（Hosting）段；住宅 IP 与家宽 IP 则归属当地民用宽带 ISP，在 AI 风控、银行与跨境电商场景下的信任度更高。',
+  },
+  {
+    q: '为什么客户端显示延迟 30ms，打开网页却超时？',
+    a: '因为客户端执行的是 TCPING（仅测到国内中转入口的握手时间），未验证海外落地机是否存活。请切换为 HTTPING / URL-Test 真延迟检测，并检查本机系统时间是否准确同步。',
+  },
+  {
+    q: '什么是机场节点的“审计规则”？为什么 BT 下载和发邮件端口连不上？',
+    a: '几乎所有正规机场都会在服务端配置基础审计规则，主动屏蔽 BT/PT 磁力下载（防止版权投诉导致机房被封）、SMTP 25 邮件端口（防垃圾邮件）以及高危恶意扫描流量，这属于保障全线节点稳定的正常运维措施。',
+  },
+  {
+    q: 'Clash for Windows 还能继续用吗？',
+    a: '不建议继续使用。Clash for Windows 已于 2023 年底停止维护，不再接收安全修复且无法原生兼容 VLESS-REALITY、Hysteria2 与 SS2022 等新协议。请迁移至官方开源的 Clash Verge Rev 或 v2rayN。',
+  },
+  {
+    q: '为什么连香港节点无法使用 ChatGPT、Claude 和 Gemini？',
+    a: 'OpenAI、Anthropic 与 Google Gemini 均未向香港地区开放访问。请在客户端规则中为 AI 域名单独配置策略组，固定分流至美国、日本、新加坡或台湾等受支持地区的洁净节点。',
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '常见问答 FAQ', href: '/faq/' },
+];
+
+const schemas: Record<string, unknown>[] = [buildBreadcrumbSchema(breadcrumbs)];
+const faqSchema = buildFaqSchema(FAQS);
+if (faqSchema) schemas.push(faqSchema);
+---
+
+<BaseLayout
+  title="常见问答 FAQ：机场选购、线路、IP、客户端与审计规则速查 | 梯子宝典"
+  description="梯子宝典高频问题速查词典：一次解答机场月付、IPLC/IEPL区别、原生与住宅IP、延迟失真、审计规则、Clash迁移与 AI 地区限制。"
+  schemas={schemas}
+>
+  <div class="container" style="padding-bottom:3rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">常见问答 FAQ</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">FREQUENTLY ASKED QUESTIONS</div>
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">常见问答速查字典</h1>
+      <p style="max-width:65ch;color:var(--color-graphite-dark);margin:0;">
+        整理读者最常遇到的概念混淆、计费口径与排障疑问；如需深入系统排查，可前往
+        <a href="/troubleshooting/" style="color:var(--color-vermilion);text-decoration:underline;">故障诊断手册</a>。
+      </p>
+    </header>
+
+    <div style="max-width:860px;border-top:var(--rule-thick);">
+      {FAQS.map((item, idx) => (
+        <details class="faq-item" open={idx < 2}>
+          <summary>
+            <span>
+              <code style="font-family:var(--font-mono);font-size:0.8rem;color:var(--color-vermilion);margin-right:0.65rem;">
+                Q{String(idx + 1).padStart(2, '0')}
+              </code>
+              {item.q}
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p style="margin:0;">{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

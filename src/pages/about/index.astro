@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '关于本站', href: '/about/' },
+];
+---
+
+<BaseLayout
+  title="关于梯子宝典 TIZI BAODIAN — 站点定位与编辑体系 | 梯子宝典"
+  description="了解梯子宝典（tizibaodian.blog）的创刊定位、知识图鉴方法、品牌数据库原则与内容更新机制。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:4rem;max-width:860px;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">关于本站</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">ABOUT THE PUBLICATION</div>
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">关于梯子宝典（{SITE.enName}）</h1>
+      <p style="color:var(--color-graphite-dark);margin:0;">{SITE.tagline} — 中文网络技术与代理选型参考图鉴</p>
+    </header>
+
+    <div class="article-prose">
+      <p>
+        <strong>梯子宝典（https://tizibaodian.blog）</strong> 是一家专注于中文网络知识、跨境传输线路原理、代理协议词典、多平台开源客户端手册与透明机场选型参考的独立出版式技术站点。
+      </p>
+      <h2>为什么创办梯子宝典？</h2>
+      <p>
+        长期以来，中文搜索结果中关于“机场推荐”、“线路选择”和“代理客户端”的内容高度同质化：大量页面充斥着来源不明的下载包、混为一谈的商业返佣榜单以及缺乏时间与环境说明的静态测速图。普通用户在挑选工具时，往往既看不懂 BGP/IEPL/原生IP 这些术语，也分辨不出软件是否仍在安全维护。
+      </p>
+      <p>
+        我们希望用类似现代印刷技术图鉴的方式，把复杂的代理网络知识拆解为清晰、可核验、可长期查阅的结构化词条。
+      </p>
+      <h2>我们的四项公开透明承诺</h2>
+      <ul>
+        <li><a href="/about/editorial-policy/">编辑原则</a>：明确标注每一项资料的来源与核实状态，不虚构编辑资历或未发生的第一手体验。</li>
+        <li><a href="/about/testing-methodology/">评测方法</a>：公开延迟、丢包与单线程吞吐的测量口径，未执行实测的指标一律如实标注待核实。</li>
+        <li><a href="/about/affiliate-disclosure/">商业推广披露</a>：推广链接统一使用 <code>rel="sponsored"</code>，商业合作排序绝不等于客观性能排名。</li>
+        <li><a href="/about/contact/">联系与勘误</a>：欢迎针对技术词条、客户端维护状态或品牌参数变动提交勘误。</li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

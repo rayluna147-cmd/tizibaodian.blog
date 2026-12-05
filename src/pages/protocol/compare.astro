@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import TechnicalDiagram from '@components/TechnicalDiagram.astro';
+import { PROTOCOLS_CATALOG } from '@data/protocols/index';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '协议词典', href: '/protocol/' },
+  { name: '协议横向对比', href: '/protocol/compare/' },
+];
+---
+
+<BaseLayout
+  title="不同机场协议的区别：SS、SSR、V2Ray、Trojan 与 sing-box 横向对比 | 梯子宝典"
+  description="一张完整技术对照表讲清 Shadowsocks/SS2022、SSR、V2Ray (VMess/VLESS/REALITY)、Trojan 与 sing-box 的加密机制、TLS 伪装、性能开销与选型建议。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:3rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <a href="/protocol/">协议词典</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">协议横向对比</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">PROTOCOL MATRIX / SIDE-BY-SIDE</div>
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">不同机场协议的区别与选型对照</h1>
+      <p style="max-width:66ch;color:var(--color-graphite-dark);margin:0;">
+        没有唯一完美的协议，只有与你当前线路（专线 / 中转 / 直连）最匹配的组合。
+      </p>
+    </header>
+
+    <div class="direct-answer">
+      <p>
+        极简选型结论：在 <strong>IEPL/IPLC 专线与国内中转机场</strong> 中，优先选 <strong>SS2022</strong> 或 <strong>Trojan</strong>（开销最低、吞吐最稳）；在 <strong>公网直连或复杂内网</strong> 下，优先选 <strong>VLESS + REALITY</strong> 或 <strong>Trojan (443)</strong>；弱网高丢包场景可选基于 <strong>sing-box</strong> 生态的 <strong>Hysteria2</strong>；已停更的 <strong>SSR</strong> 应彻底淘汰。
+      </p>
+    </div>
+
+    <TechnicalDiagram type="protocol-stack" caption="五大代理协议栈加密方式、传输伪装与最佳部署场景对照" />
+
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>协议</th>
+            <th>维护状态</th>
+            <th>传输层</th>
+            <th>加密机制</th>
+            <th>TLS 伪装能力</th>
+            <th>性能与开销</th>
+            <th>客户端生态</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PROTOCOLS_CATALOG.map((p) => (
+            <tr>
+              <td><a href={p.href} style="font-family:var(--font-serif);font-weight:700;text-decoration:underline;">{p.name}</a></td>
+              <td><span class:list={['stamp', p.maintenance.includes('停止') ? 'stamp--vermilion' : 'stamp--muted']}>{p.maintenance}</span></td>
+              <td>{p.transport}</td>
+              <td>{p.encryption}</td>
+              <td>{p.tlsCamouflage}</td>
+              <td>{p.performanceNote}</td>
+              <td>{p.clientEcosystem}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

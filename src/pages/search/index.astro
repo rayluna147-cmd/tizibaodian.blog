@@ -1,0 +1,269 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { ROUTES_CATALOG, IP_CATALOG } from '@data/routes/index';
+import { PROTOCOLS_CATALOG } from '@data/protocols/index';
+import { CLIENTS_CATALOG } from '@data/clients/index';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+// Fallback local static search index so search works instantaneously even in `astro dev`
+// while automatically upgrading to Pagefind full-text search in production builds!
+const FALLBACK_INDEX = [
+  { title: '机场推荐总指南：从线路架构、IP质量到客户端生态', url: '/airport/recommend/', tag: '支柱专题', excerpt: '完整中文机场选购框架、线路层级、月付风控与场景分层。' },
+  { title: '梯子推荐全解：科学上网工具形态与跨平台客户端路线图', url: '/ladder/recommend/', tag: '梯子专题', excerpt: '对比机场订阅、商业VPN与自建VPS三条路线及全平台客户端搭配。' },
+  { title: '机场排行榜（动态数据库驱动）', url: '/airport/ranking/', tag: '排行榜', excerpt: '动态品牌数据库索引、筛选器与商业/客观分离原则。' },
+  { title: '多品牌机场横向对比工具', url: '/airport/compare/', tag: '对比工具', excerpt: '支持勾选多家品牌记录实时生成横向参数对照表。' },
+  { title: '性价比机场与价格基准分析', url: '/airport/value/', tag: '价格基准', excerpt: '15-35元甜点区间、倍率折算有效单价与场景流量配额法。' },
+  { title: '便宜机场与超低价按量避坑手册', url: '/airport/cheap/', tag: '低价避坑', excerpt: '一元机场成本底线、超售风险与按量备用策略。' },
+  { title: '稳定机场选购工程标准', url: '/airport/stable/', tag: '高可用', excerpt: '多入口BGP冗余、IEPL专线、晚高峰抗波动与双活容灾。' },
+  { title: '机场怎么选：零基础新手五步决策树', url: '/airport/how-to-choose/', tag: '新手指南', excerpt: '设备盘点、场景配额、条款核对与首周晚高峰验收清单。' },
+  { title: '机场品牌档案数据库', url: '/brands/', tag: '品牌库', excerpt: '可扩展动态品牌档案库、首批6家可配置槽位与核实状态。' },
+  { title: '深度评测归档与核实基准', url: '/reviews/', tag: '评测归档', excerpt: '先核实后评测原则与评测报告标准结构。' },
+  { title: '机场测速科学指南（单线程 vs 多线程）', url: '/lab/speed-test/', tag: '实验室', excerpt: 'Cloudflare/Speedtest单线程与晚高峰采样规范。' },
+  { title: '节点延迟解析（ICMP / TCPING / HTTPING）', url: '/lab/latency/', tag: '实验室', excerpt: '为什么延迟低却打不开网页，真延迟测试方法。' },
+  { title: '丢包率与 MTR 路由诊断手册', url: '/lab/packet-loss/', tag: '实验室', excerpt: '读懂 MTR 每一跳丢包，精准定位卡顿根源。' },
+  { title: '网络实验室评测方法论', url: '/lab/methodology/', tag: '方法论', excerpt: '六级资料证据标识与反造假底线。' },
+  { title: 'Windows 机场与代理客户端教程', url: '/platform/windows/', tag: 'Windows', excerpt: 'Clash Verge Rev 与 v2rayN 对比、TUN 与 WSL2 配置。' },
+  { title: 'macOS 机场与代理客户端教程', url: '/platform/mac/', tag: 'macOS', excerpt: 'Apple Silicon 适配、Stash 对比与 zsh 终端代理。' },
+  { title: 'Android 安卓机场与客户端教程', url: '/platform/android/', tag: 'Android', excerpt: 'v2rayNG、sing-box 与国产系统防杀后台保活。' },
+  { title: 'iOS / iPhone 机场客户端横向对比', url: '/platform/ios/', tag: 'iOS', excerpt: 'Shadowrocket、Stash、Quantumult X 对比与外区 ID 安全。' },
+  { title: 'Linux 机场与代理客户端教程', url: '/platform/linux/', tag: 'Linux', excerpt: '桌面 GUI 与无头服务器 sing-box systemd 部署。' },
+  { title: '机场订阅链接怎么使用与防泄露指南', url: '/guides/subscription-guide/', tag: '教程', excerpt: 'Clash/sing-box/Base64 格式识别与重置订阅。' },
+  { title: '机场流量与倍率计算全解（0.1x-5x）', url: '/guides/traffic-and-multiplier/', tag: '教程', excerpt: '双向计费、节点倍率与异常偷跑流量排查。' },
+  { title: 'AI 与流媒体专题（ChatGPT / Claude / Gemini / Netflix）', url: '/guides/ai-streaming/', tag: 'AI/流媒体', excerpt: '地区限制、IP洁净度与防封号固定策略组分流。' },
+  { title: '代理故障诊断手册（节点全红/DNS/断流）', url: '/troubleshooting/', tag: '诊断', excerpt: '系统时间同步、端口冲突、Fake-IP DNS 与晚高峰排查。' },
+  { title: '网络基础知识库（TUN / 系统代理 / Fake-IP）', url: '/knowledge/', tag: '基础', excerpt: '系统代理与 TUN 虚拟网卡对比、SOCKS5/HTTP 与 DNS 分流。' },
+  { title: '常见问答 FAQ 速查字典', url: '/faq/', tag: 'FAQ', excerpt: '高频问题一站式解答。' },
+  ...ROUTES_CATALOG.map((r) => ({ title: r.name, url: r.href, tag: '线路图鉴', excerpt: r.summary })),
+  ...IP_CATALOG.map((i) => ({ title: i.name, url: i.href, tag: 'IP质量', excerpt: i.summary })),
+  ...PROTOCOLS_CATALOG.map((p) => ({ title: `${p.name} (${p.fullName})`, url: p.href, tag: '协议词典', excerpt: p.summary })),
+  ...CLIENTS_CATALOG.map((c) => ({ title: `${c.name}${c.alias ? ` (${c.alias})` : ''}`, url: c.href, tag: '客户端', excerpt: c.summary })),
+];
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '全站搜索', href: '/search/' },
+];
+---
+
+<BaseLayout
+  title="全站搜索 — 梯子宝典 TIZI BAODIAN"
+  description="检索梯子宝典全站内容：机场推荐、线路技术、IP 质量、代理协议、客户端百科、系统教程与故障排查。"
+  noindex={true}
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:4rem;" data-pagefind-ignore>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">全站搜索</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">FULL-SITE SEARCH / PAGEFIND + INSTANT INDEX</div>
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">全站内容检索</h1>
+      <p style="max-width:62ch;color:var(--color-graphite-dark);margin:0;">
+        输入任意中文关键词（如 <code>IPLC</code>、<code>原生IP</code>、<code>Clash Verge</code>、<code>小火箭</code>、<code>Claude</code>、<code>DNS</code>）即可实时检索全站正文与词条。
+      </p>
+    </header>
+
+    <div class="search-bar-box">
+      <label class="sr-only" for="pageSearchInput">输入搜索关键词</label>
+      <input
+        id="pageSearchInput"
+        type="search"
+        placeholder="输入关键词开始全站检索..."
+        class="page-search-input"
+      />
+      <span class="search-engine-badge" id="searchEngineBadge">INDEX READY</span>
+    </div>
+
+    <div id="searchStatus" class="meta-label" style="margin:1rem 0;"></div>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ FALLBACK_INDEX }}>
+  const input = document.getElementById('pageSearchInput');
+  const resultsEl = document.getElementById('searchResults');
+  const statusEl = document.getElementById('searchStatus');
+  const badgeEl = document.getElementById('searchEngineBadge');
+
+  let pagefind = null;
+
+  async function initPagefind() {
+    try {
+      const pfPath = '/pagefind/pagefind.js';
+      pagefind = await import(/* @vite-ignore */ pfPath);
+      await pagefind.init();
+      if (badgeEl) badgeEl.textContent = 'PAGEFIND FULL-TEXT';
+    } catch {
+      if (badgeEl) badgeEl.textContent = 'LOCAL INDEX';
+    }
+  }
+
+  function renderItems(items, query) {
+    if (!resultsEl || !statusEl) return;
+    if (!query) {
+      statusEl.textContent = `已索引 ${FALLBACK_INDEX.length}+ 个核心专题词条，请输入关键词检索。`;
+      resultsEl.innerHTML = FALLBACK_INDEX.slice(0, 12)
+        .map(
+          (it) => `
+          <a href="${it.url}" class="sr-item">
+            <span class="stamp stamp--muted">${it.tag}</span>
+            <h3>${it.title}</h3>
+            <p>${it.excerpt}</p>
+            <span class="sr-url">${it.url}</span>
+          </a>`
+        )
+        .join('');
+      return;
+    }
+
+    if (!items.length) {
+      statusEl.textContent = `未找到与 “${query}” 匹配的内容，建议尝试更简短的关键词（如 IPLC、Clash、原生IP）。`;
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    statusEl.textContent = `共找到 ${items.length} 条与 “${query}” 相关的结果：`;
+    resultsEl.innerHTML = items
+      .map(
+        (it) => `
+        <a href="${it.url}" class="sr-item">
+          ${it.tag ? `<span class="stamp stamp--vermilion">${it.tag}</span>` : ''}
+          <h3>${it.title}</h3>
+          <p>${it.excerpt}</p>
+          <span class="sr-url">${it.url}</span>
+        </a>`
+      )
+      .join('');
+  }
+
+  async function runSearch(rawQuery) {
+    const query = rawQuery.trim();
+    const url = new URL(window.location.href);
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    window.history.replaceState({}, '', url);
+
+    if (!query) {
+      renderItems([], '');
+      return;
+    }
+
+    if (pagefind) {
+      const search = await pagefind.search(query);
+      const dataList = await Promise.all(search.results.slice(0, 24).map((r) => r.data()));
+      if (dataList.length > 0) {
+        renderItems(
+          dataList.map((d) => ({
+            title: d.meta?.title || d.url,
+            url: d.url,
+            tag: '全文命中',
+            excerpt: d.excerpt || '',
+          })),
+          query
+        );
+        return;
+      }
+    }
+
+    // Fallback instant local index matching
+    const qLower = query.toLowerCase();
+    const matched = FALLBACK_INDEX.filter(
+      (it) =>
+        it.title.toLowerCase().includes(qLower) ||
+        it.excerpt.toLowerCase().includes(qLower) ||
+        it.tag.toLowerCase().includes(qLower) ||
+        it.url.toLowerCase().includes(qLower)
+    );
+    renderItems(matched, query);
+  }
+
+  (async () => {
+    await initPagefind();
+    const initialQ = new URLSearchParams(window.location.search).get('q') || '';
+    if (input) {
+      input.value = initialQ;
+      input.addEventListener('input', (e) => runSearch(e.target.value));
+    }
+    runSearch(initialQ);
+  })();
+</script>
+
+<style>
+  .search-bar-box {
+    display: flex;
+    align-items: center;
+    border: var(--rule-thick);
+    background: var(--color-paper-elevated);
+    max-width: 780px;
+  }
+
+  .page-search-input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 0.95rem 1.15rem;
+    font-size: 1.02rem;
+    color: var(--color-ink);
+  }
+
+  .page-search-input:focus {
+    outline: none;
+  }
+
+  .search-engine-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.35rem 0.7rem;
+    margin-right: 0.65rem;
+    border: 1px solid var(--color-warm-gray);
+    color: var(--color-graphite);
+    white-space: nowrap;
+  }
+
+  .search-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .search-results :global(.sr-item) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.25rem;
+    border: var(--rule-ink);
+    background: var(--color-paper-elevated);
+  }
+
+  .search-results :global(.sr-item:hover) {
+    border-color: var(--color-vermilion);
+    background: var(--color-paper);
+  }
+
+  .search-results :global(.sr-item h3) {
+    font-size: 1.08rem;
+    line-height: 1.35;
+  }
+
+  .search-results :global(.sr-item p) {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-graphite-dark);
+  }
+
+  .search-results :global(.sr-item mark) {
+    background: rgba(200, 59, 45, 0.18);
+    color: var(--color-ink);
+    padding: 0 2px;
+  }
+
+  .search-results :global(.sr-url) {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-graphite);
+    margin-top: auto;
+  }
+</style>

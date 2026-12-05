@@ -1,0 +1,473 @@
+---
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import TechnicalDiagram from '@components/TechnicalDiagram.astro';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  getCanonicalUrl,
+  type BreadcrumbItem,
+} from '@utils/seo';
+
+interface Props {
+  title: string;
+  seoTitle: string;
+  description: string;
+  code: string;
+  category: string;
+  templateVariant: string;
+  directAnswer: string;
+  keywords: string[];
+  updatedAt: string;
+  sourceNotice: string;
+  diagramType?: 'none' | 'route-compare' | 'relay-flow' | 'iplc-flow' | 'protocol-stack' | 'tun-vs-proxy' | 'dns-flow';
+  clientMeta?: {
+    officialRepo: string;
+    maintenanceStatus: string;
+    platforms: string[];
+    core: string;
+    license: string;
+  };
+  faqs?: { q: string; a: string }[];
+  sources?: { label: string; url?: string; note?: string }[];
+  relatedLinks?: { title: string; href: string; tag?: string }[];
+  breadcrumbs: BreadcrumbItem[];
+  headings: MarkdownHeading[];
+}
+
+const {
+  title,
+  seoTitle,
+  description,
+  code,
+  category,
+  templateVariant,
+  directAnswer,
+  keywords,
+  updatedAt,
+  sourceNotice,
+  diagramType = 'none',
+  clientMeta,
+  faqs = [],
+  sources = [],
+  relatedLinks = [],
+  breadcrumbs,
+  headings,
+} = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
+const isTech = ['route-spec', 'ip-spec', 'protocol-entry', 'client-manual', 'lab-report', 'diagnostic'].includes(templateVariant);
+
+const schemas: Record<string, unknown>[] = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildArticleSchema({
+    title,
+    description,
+    url: canonicalUrl,
+    updatedAt,
+    isTech,
+    keywords,
+  }),
+];
+
+const faqSchema = buildFaqSchema(faqs);
+if (faqSchema) schemas.push(faqSchema);
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={description}
+  schemas={schemas}
+  showReadingProgress={true}
+  ogType="article"
+>
+  <article class:list={['editorial-article', `variant--${templateVariant}`]}>
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="面包屑导航" data-pagefind-ignore>
+        {breadcrumbs.map((crumb, idx) => (
+          <>
+            {idx > 0 && <span class="breadcrumb-sep">/</span>}
+            {idx === breadcrumbs.length - 1 ? (
+              <span aria-current="page">{crumb.name}</span>
+            ) : (
+              <a href={crumb.href}>{crumb.name}</a>
+            )}
+          </>
+        ))}
+      </nav>
+
+      <!-- Distinct Editorial Header by Template Variant -->
+      <header class:list={['article-hero', `hero--${templateVariant}`]}>
+        <div class="hero-top-meta">
+          <span class="stamp stamp--vermilion">{code}</span>
+          <span class="meta-label">{category}</span>
+          <span class="meta-label">更新日期：{updatedAt}</span>
+        </div>
+
+        <h1 class="article-h1">{title}</h1>
+        <p class="article-lead">{description}</p>
+
+        {clientMeta && (
+          <div class="client-spec-strip">
+            <div>
+              <span class="meta-label">维护状态</span>
+              <strong class:list={['spec-val', { 'spec-warn': clientMeta.maintenanceStatus.includes('停止') }]}>
+                {clientMeta.maintenanceStatus}
+              </strong>
+            </div>
+            <div>
+              <span class="meta-label">底层内核</span>
+              <strong class="spec-val">{clientMeta.core}</strong>
+            </div>
+            <div>
+              <span class="meta-label">支持平台</span>
+              <strong class="spec-val">{clientMeta.platforms.join(' · ')}</strong>
+            </div>
+            <div>
+              <span class="meta-label">授权方式</span>
+              <strong class="spec-val">{clientMeta.license}</strong>
+            </div>
+            <div class="spec-repo">
+              <span class="meta-label">官方来源</span>
+              {clientMeta.officialRepo.startsWith('http') ? (
+                <a href={clientMeta.officialRepo} target="_blank" rel="noopener noreferrer nofollow" class="repo-link">
+                  {clientMeta.officialRepo} ↗
+                </a>
+              ) : (
+                <span class="spec-val spec-warn">{clientMeta.officialRepo}</span>
+              )}
+            </div>
+          </div>
+        )}
+
+        <div class="hero-actions" data-pagefind-ignore>
+          <button type="button" class="btn btn--outline btn--sm" id="copyArticleLink" data-url={canonicalUrl}>
+            复制本文链接
+          </button>
+          <span class="source-pill">{sourceNotice}</span>
+        </div>
+      </header>
+
+      <!-- Two-column Magazine Body + Sticky TOC -->
+      <div class="article-layout">
+        <div class="article-main">
+          <!-- Direct Answer Lead Box (GEO / AEO) -->
+          <div class="direct-answer">
+            <p>{directAnswer}</p>
+          </div>
+
+          {diagramType !== 'none' && (
+            <TechnicalDiagram
+              type={diagramType}
+              caption={`${code} 原创技术图解 — ${title}`}
+            />
+          )}
+
+          <!-- Markdown Content -->
+          <div class="article-prose">
+            <slot />
+          </div>
+
+          <!-- FAQ Section -->
+          {faqs.length > 0 && (
+            <section class="faq-section" id="faq">
+              <span class="chapter-kicker">FREQUENTLY ASKED QUESTIONS</span>
+              <h2 style="font-size:1.65rem;margin-bottom:1.25rem;">高频问题解答</h2>
+              {faqs.map((item) => (
+                <details class="faq-item">
+                  <summary>{item.q}</summary>
+                  <div class="faq-answer">
+                    <p>{item.a}</p>
+                  </div>
+                </details>
+              ))}
+            </section>
+          )}
+
+          <!-- Sources & Verification -->
+          {sources.length > 0 && (
+            <section class="sources-box" data-pagefind-ignore>
+              <span class="meta-label">REFERENCES / 参考来源与核验口径</span>
+              <ul>
+                {sources.map((src) => (
+                  <li>
+                    <strong>{src.label}</strong>
+                    {src.note && <span> — {src.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <!-- Related Internal Links -->
+          {relatedLinks.length > 0 && (
+            <section class="related-section" data-pagefind-ignore>
+              <span class="meta-label">CONTINUE READING / 延伸专题</span>
+              <div class="related-grid">
+                {relatedLinks.map((link) => (
+                  <a href={link.href} class="related-item">
+                    {link.tag && <span class="stamp stamp--muted">{link.tag}</span>}
+                    <span class="related-title">{link.title}</span>
+                    <span class="related-arrow">→</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <!-- Sticky TOC Sidebar -->
+        {tocHeadings.length > 0 && (
+          <aside class="toc-sidebar" aria-label="文章目录" data-pagefind-ignore>
+            <div class="toc-title">CONTENTS / 本文目录</div>
+            <ul class="toc-list" id="articleTocList">
+              {tocHeadings.map((h) => (
+                <li class:list={['toc-item', { 'toc-item--h3': h.depth === 3 }]}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+              {faqs.length > 0 && (
+                <li class="toc-item">
+                  <a href="#faq">高频问题解答</a>
+                </li>
+              )}
+            </ul>
+            <div class="toc-meta-box">
+              <div class="meta-label">DOCUMENT SPEC</div>
+              <p>编号：{code}<br />更新：{updatedAt}</p>
+              <a href="/about/editorial-policy/" class="toc-policy-link">查看编辑原则 →</a>
+            </div>
+          </aside>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .editorial-article {
+    padding-bottom: 3rem;
+  }
+
+  .article-hero {
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+    border-bottom: var(--rule-thick);
+  }
+
+  /* Variant Differentiation */
+  .hero--pillar {
+    border-left: 5px solid var(--color-vermilion);
+    padding-left: 1.75rem;
+  }
+
+  .hero--route-spec,
+  .hero--ip-spec {
+    background: var(--color-paper-alt);
+    padding: 1.75rem 2rem;
+    border: var(--rule-ink);
+    border-top: 4px solid var(--color-sec-route);
+  }
+
+  .hero--protocol-entry {
+    border-top: 4px solid var(--color-sec-protocol);
+    padding-top: 1.5rem;
+  }
+
+  .hero--client-manual {
+    background: var(--color-paper-elevated);
+    padding: 1.75rem 2rem;
+    border: var(--rule-ink);
+    border-top: 4px solid var(--color-sec-client);
+  }
+
+  .hero--diagnostic {
+    border-top: 4px solid var(--color-sec-diagnostic);
+    padding-top: 1.5rem;
+  }
+
+  .hero-top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .article-h1 {
+    font-size: clamp(1.85rem, 3.6vw, 3rem);
+    line-height: 1.2;
+    max-width: 24ch;
+    margin-bottom: 1rem;
+  }
+
+  .article-lead {
+    font-size: var(--text-md);
+    color: var(--color-graphite-dark);
+    max-width: 66ch;
+    margin-bottom: 1.25rem;
+  }
+
+  .client-spec-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+    padding: 1rem 0;
+    margin-block: 1rem 1.25rem;
+    border-top: var(--rule-thin);
+    border-bottom: var(--rule-thin);
+  }
+
+  .client-spec-strip .meta-label {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .spec-val {
+    font-size: 0.9rem;
+    color: var(--color-ink);
+  }
+
+  .spec-warn {
+    color: var(--color-vermilion);
+  }
+
+  .spec-repo {
+    grid-column: 1 / -1;
+  }
+
+  .repo-link {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--color-vermilion-dark);
+    word-break: break-all;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .source-pill {
+    font-size: 0.78rem;
+    color: var(--color-graphite);
+  }
+
+  .sources-box {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-paper-alt);
+    border: var(--rule-thin);
+    font-size: 0.86rem;
+  }
+
+  .sources-box ul {
+    margin: 0.65rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .sources-box li {
+    margin-bottom: 0.35rem;
+  }
+
+  .related-section {
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: var(--rule-thick);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  .related-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem 1.15rem;
+    border: var(--rule-ink);
+    background: var(--color-paper-elevated);
+    position: relative;
+  }
+
+  .related-item:hover {
+    border-color: var(--color-vermilion);
+    background: var(--color-paper);
+  }
+
+  .related-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .related-arrow {
+    font-family: var(--font-mono);
+    color: var(--color-vermilion);
+    font-size: 0.85rem;
+  }
+
+  .toc-meta-box {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: var(--rule-thin);
+    font-size: 0.78rem;
+    color: var(--color-graphite-dark);
+  }
+
+  .toc-policy-link {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--color-vermilion);
+  }
+</style>
+
+<script>
+  // Copy article link button
+  const copyBtn = document.getElementById('copyArticleLink');
+  copyBtn?.addEventListener('click', async () => {
+    const url = copyBtn.getAttribute('data-url') || window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      const oldText = copyBtn.textContent;
+      copyBtn.textContent = '已复制链接 ✓';
+      setTimeout(() => {
+        copyBtn.textContent = oldText;
+      }, 1800);
+    } catch {
+      window.prompt('复制本文链接：', url);
+    }
+  });
+
+  // Active TOC scroll tracking
+  const tocLinks = Array.from(document.querySelectorAll('#articleTocList a'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const headingEls = tocLinks
+      .map((a) => document.getElementById((a.getAttribute('href') || '').slice(1)))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const tocObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach((a) => {
+              a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: '-85px 0px -70% 0px', threshold: 0 }
+    );
+    headingEls.forEach((el) => tocObserver.observe(el));
+  }
+</script>

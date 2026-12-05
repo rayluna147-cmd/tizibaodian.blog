@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import TechnicalDiagram from '@components/TechnicalDiagram.astro';
+import { ROUTES_CATALOG, IP_CATALOG } from '@data/routes/index';
+import { buildBreadcrumbSchema, buildCollectionSchema, getCanonicalUrl } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '线路图鉴', href: '/routes/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    name: '机场线路图鉴：中转、BGP、直连、IPLC 与 IEPL 对比',
+    description: '系统对比直连、国内中转、三网 BGP、CN2 GIA/9929/CMIN2 优化与 IPLC/IEPL 专线的传输路径、延迟与晚高峰表现。',
+    url: getCanonicalUrl('/routes/'),
+    items: ROUTES_CATALOG.map((r) => ({ name: r.name, url: r.href })),
+  }),
+];
+---
+
+<BaseLayout
+  title="机场线路区别与技术图鉴：中转、BGP、直连、IPLC 与 IEPL 全对比 | 梯子宝典"
+  description="一图看懂机场线路区别：全面对比直连线路、国内中转、三网 BGP、IPLC/IEPL 国际专线与三网优化（CN2 GIA/9929/CMIN2）的原理、晚高峰表现与成本结构。"
+  schemas={schemas}
+>
+  <div class="container" style="padding-bottom:3rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">线路图鉴</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">FIELD ATLAS / ROUTING ARCHITECTURE</div>
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">机场线路图鉴与架构对比</h1>
+      <p style="max-width:66ch;color:var(--color-graphite-dark);margin:0;">
+        传输线路决定了数据包如何跨越国境、晚高峰是否拥堵以及延迟的物理下限。
+      </p>
+    </header>
+
+    <TechnicalDiagram type="route-compare" caption="跨境传输三大层级：公网直连、三网 BGP 中转与 IEPL/IPLC 私有专线" />
+
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>编号</th>
+            <th>线路类型</th>
+            <th>传输路径</th>
+            <th>晚高峰稳定性</th>
+            <th>成本档位</th>
+            <th>最佳适用场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ROUTES_CATALOG.map((r) => (
+            <tr>
+              <td><code style="color:var(--color-vermilion);font-weight:700;">{r.code}</code></td>
+              <td><a href={r.href} style="font-family:var(--font-serif);font-weight:700;text-decoration:underline;">{r.name} →</a></td>
+              <td>{r.hops}</td>
+              <td>{r.peakStability}</td>
+              <td>{r.costTier}</td>
+              <td>{r.bestFor}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <section style="margin-top:3rem;padding-top:1.75rem;border-top:var(--rule-thick);">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
+        <h2 style="font-size:1.6rem;">延伸：出口 IP 质量图鉴（原生 / 家宽 / 住宅 / 静态）</h2>
+        <a href="/ip/" class="chapter-action">进入 IP 专题总览 →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;">
+        {IP_CATALOG.map((ip) => (
+          <a href={ip.href} style="border:var(--rule-ink);padding:1.25rem;background:var(--color-paper-elevated);display:block;">
+            <span class="stamp stamp--vermilion">{ip.code}</span>
+            <h3 style="margin:0.6rem 0 0.4rem;font-size:1.15rem;">{ip.name}</h3>
+            <p style="font-size:0.86rem;color:var(--color-graphite-dark);margin:0;">{ip.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

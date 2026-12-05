@@ -1,0 +1,191 @@
+---
+import { SITE } from '@data/site';
+---
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-kicker">COLOPHON / 出版说明</div>
+        <h2 class="footer-title">{SITE.name} <span>{SITE.enName}</span></h2>
+        <p class="footer-desc">
+          <strong>{SITE.tagline}</strong> —— 一份面向中文用户的现代网络知识与代理技术图鉴。
+          我们坚持资料来源分级、商业排序与客观指标分离，拒绝虚构测速与黑箱榜单。
+        </p>
+        <div class="footer-meta">
+          <span>正式域名：{SITE.domain}</span>
+          <span>最近全站更新：{SITE.lastMajorUpdate}</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">核心专题</h3>
+        <ul>
+          <li><a href="/airport/recommend/">机场推荐总指南</a></li>
+          <li><a href="/ladder/recommend/">梯子推荐专题</a></li>
+          <li><a href="/airport/ranking/">动态机场排行榜</a></li>
+          <li><a href="/airport/compare/">多品牌横向对比</a></li>
+          <li><a href="/brands/">品牌档案数据库</a></li>
+          <li><a href="/reviews/">深度评测归档</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">技术图鉴</h3>
+        <ul>
+          <li><a href="/routes/">线路图鉴（中转/BGP/IPLC/IEPL）</a></li>
+          <li><a href="/ip/">IP 质量（原生/家宽/住宅/静态）</a></li>
+          <li><a href="/protocol/compare/">协议词典与横向对比</a></li>
+          <li><a href="/clients/">客户端百科手册</a></li>
+          <li><a href="/platform/">全操作系统教程</a></li>
+          <li><a href="/troubleshooting/">故障诊断与排障</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">编辑体系与索引</h3>
+        <ul>
+          <li><a href="/about/">关于梯子宝典</a></li>
+          <li><a href="/about/editorial-policy/">编辑原则与资料分级</a></li>
+          <li><a href="/about/testing-methodology/">评测方法与实验室标准</a></li>
+          <li><a href="/about/affiliate-disclosure/">商业推广与返利披露</a></li>
+          <li><a href="/about/contact/">联系与资料勘误</a></li>
+          <li><a href="/search/">全站搜索</a> · <a href="/sitemap/">网站地图</a> · <a href="/rss.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © 2026 {SITE.name} ({SITE.enName}). 所有内容仅供网络技术学习与跨区信息检索参考。
+        部分外链可能包含推广标识（<code>rel="sponsored"</code>），详见<a href="/about/affiliate-disclosure/">推广披露</a>。
+      </p>
+      <p class="footer-bottom-right">SWISS EDITORIAL × PRINTED FIELD GUIDE</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding-top: 4rem;
+    padding-bottom: 2.25rem;
+    border-top: 4px solid var(--color-vermilion);
+    margin-top: 4rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(242, 239, 231, 0.18);
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 580px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .footer-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--color-accent-orange);
+    margin-bottom: 0.6rem;
+  }
+
+  .footer-title {
+    color: var(--color-paper);
+    font-size: 1.6rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .footer-title span {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-warm-gray);
+    margin-left: 0.4rem;
+  }
+
+  .footer-desc {
+    font-size: 0.88rem;
+    color: rgba(242, 239, 231, 0.78);
+    line-height: 1.7;
+    max-width: 42ch;
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--color-warm-gray);
+    margin-top: 1rem;
+  }
+
+  .footer-col-title {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-warm-gray);
+    margin-bottom: 1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(242, 239, 231, 0.16);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-col a {
+    font-size: 0.88rem;
+    color: rgba(242, 239, 231, 0.84);
+  }
+
+  .footer-col a:hover {
+    color: var(--color-accent-orange);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    font-size: 0.78rem;
+    color: rgba(242, 239, 231, 0.62);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-bottom a {
+    color: var(--color-paper);
+    text-decoration: underline;
+  }
+
+  .footer-bottom-right {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+  }
+</style>

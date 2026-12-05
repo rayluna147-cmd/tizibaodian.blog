@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ClientSwitcher from '@components/ClientSwitcher.astro';
+import { CLIENTS_CATALOG } from '@data/clients/index';
+import { buildBreadcrumbSchema, buildCollectionSchema, getCanonicalUrl } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '客户端手册', href: '/clients/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    name: '代理客户端百科手册：Clash Verge / Mihomo / Shadowrocket / Quantumult X / Stash / v2rayN / sing-box',
+    description: '全平台代理客户端知识库，区分内核与前端 GUI、标注真实维护状态并提供官方获取地址。',
+    url: getCanonicalUrl('/clients/'),
+    items: CLIENTS_CATALOG.map((c) => ({ name: c.name, url: c.href })),
+  }),
+];
+---
+
+<BaseLayout
+  title="代理客户端百科手册：Clash Verge、小火箭、Stash、v2rayN 与 sing-box 全索引 | 梯子宝典"
+  description="按操作系统实时筛选最合适的代理客户端：完整覆盖 Clash 生态、Clash Verge Rev、Mihomo、Shadowrocket、Quantumult X、Stash、v2rayN、v2rayNG 与 sing-box。"
+  schemas={schemas}
+>
+  <div class="container" style="padding-bottom:3rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">客户端手册</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">CLIENT ENCYCLOPEDIA &amp; OS SWITCHER</div>
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">全平台代理客户端手册</h1>
+      <p style="max-width:68ch;color:var(--color-graphite-dark);margin:0;">
+        严格区分代理内核（Mihomo / sing-box / Xray）与图形客户端，明确标注已停更历史项目（如 Clash for Windows）与活跃官方下载源。
+      </p>
+    </header>
+
+    <ClientSwitcher />
+  </div>
+</BaseLayout>

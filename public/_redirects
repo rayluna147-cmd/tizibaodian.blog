@@ -1,0 +1,12 @@
+# Cloudflare Pages 301 Canonical & Legacy Redirects
+# Ensure clean canonical URLs and catch common shorthand paths
+
+/airport/ /airport/recommend/ 301
+/ladder/ /ladder/recommend/ 301
+/clash/ /clients/clash/ 301
+/shadowrocket/ /clients/shadowrocket/ 301
+/v2ray/ /protocol/v2ray/ 301
+/iplc/ /routes/iplc/ 301
+/iepl/ /routes/iepl/ 301
+/native-ip/ /ip/native/ 301
+/residential-ip/ /ip/residential/ 301

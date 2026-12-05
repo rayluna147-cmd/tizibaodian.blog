@@ -1,0 +1,104 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandExplorer from '@components/BrandExplorer.astro';
+import { buildBreadcrumbSchema, buildCollectionSchema, getCanonicalUrl } from '@utils/seo';
+import { getPublishedBrands } from '@data/brands/index';
+
+const published = getPublishedBrands();
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场指南', href: '/airport/recommend/' },
+  { name: '机场排行榜', href: '/airport/ranking/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    name: '梯子宝典动态机场排行榜',
+    description: '基于动态品牌数据库、商业排序与客观指标分离的多维度机场排行榜与筛选索引。',
+    url: getCanonicalUrl('/airport/ranking/'),
+    items: published.map((b) => ({ name: b.brandName, url: `/brands/${b.slug}/` })),
+  }),
+];
+---
+
+<BaseLayout
+  title="2026 机场排行榜与动态排名索引：商业与客观指标分离 | 梯子宝典"
+  description="梯子宝典动态机场排行榜：所有品牌价格、线路、流量与核实状态统一由动态数据库驱动，明确区分商业推广与客观评测维度。"
+  schemas={schemas}
+>
+  <div class="container" style="padding-bottom:3rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <a href="/airport/recommend/">机场指南</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">机场排行榜</span>
+    </nav>
+
+    <header class="page-head">
+      <div class="chapter-kicker">DYNAMIC RANKING INDEX / AR-RANK</div>
+      <h1 class="chapter-title" style="margin-bottom:0.85rem;">机场排行榜（动态数据库驱动）</h1>
+      <p style="max-width:66ch;color:var(--color-graphite-dark);">
+        与静态软文榜单不同，本页所有品牌记录均实时读取动态数据库。我们严格遵守
+        <a href="/about/editorial-policy/" style="color:var(--color-vermilion);text-decoration:underline;">编辑原则</a>：
+        <strong>草稿槽位不进入公开性能排名，商业推广顺序绝不伪装为客观实测名次。</strong>
+      </p>
+    </header>
+
+    <div class="direct-answer" style="margin-top:1.75rem;">
+      <p>
+        评估一份机场排行榜是否可信，先看三件事：① 是否披露每家品牌的<strong>资料来源与核实日期</strong>；② 是否把<strong>线路层级（直连/BGP中转/IEPL专线）</strong>与<strong>真实倍率折算价</strong>并列展示；③ 是否坦诚标注推广链接（<code>sponsored</code>）。本页支持按线路架构、月付预算与状态实时筛选。
+      </p>
+    </div>
+
+    <BrandExplorer mode="ranking" />
+
+    <section style="margin-top:3rem;padding-top:1.75rem;border-top:var(--rule-thick);">
+      <h2 style="font-size:1.5rem;margin-bottom:1rem;">排行榜五大核验维度说明</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>核心考察点</th>
+              <th>关联参考</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01. 线路与冗余</strong></td>
+              <td>国内多点三网 BGP 入口覆盖、过境是否采用 IEPL/IPLC 专线或优化转发</td>
+              <td><a href="/routes/">查看线路图鉴 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>02. 晚高峰表现</strong></td>
+              <td>20:30–22:30 连续真延迟、抖动与单线程有效吞吐（仅标注实测样本）</td>
+              <td><a href="/routes/peak-hours/">晚高峰机制 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>03. 出口 IP 质量</strong></td>
+              <td>主流地区原生解锁、AI（ChatGPT/Claude/Gemini）兼容与风控表现</td>
+              <td><a href="/ip/">查看 IP 专题 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>04. 套餐与倍率透明</strong></td>
+              <td>月付门槛、主力节点真实倍率、同时在线 IP 限制与重置周期</td>
+              <td><a href="/guides/traffic-and-multiplier/">流量倍率详解 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>05. 协议与客户端适配</strong></td>
+              <td>是否原生支持 Mihomo / sing-box / Shadowrocket 标准订阅及现代协议栈</td>
+              <td><a href="/clients/">客户端手册 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-bottom: 1.5rem;
+    border-bottom: var(--rule-thick);
+  }
+</style>

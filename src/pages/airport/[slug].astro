@@ -1,0 +1,31 @@
+---
+import { getEntry } from 'astro:content';
+import EditorialArticleLayout from '@layouts/EditorialArticleLayout.astro';
+
+export async function getStaticPaths() {
+  return [
+    { params: { slug: 'recommend' }, props: { entryId: 'airport-recommend', crumb: '机场推荐总指南' } },
+    { params: { slug: 'value' }, props: { entryId: 'airport-value', crumb: '性价比机场' } },
+    { params: { slug: 'cheap' }, props: { entryId: 'airport-cheap', crumb: '便宜与低价机场' } },
+    { params: { slug: 'stable' }, props: { entryId: 'airport-stable', crumb: '稳定机场' } },
+    { params: { slug: 'how-to-choose' }, props: { entryId: 'airport-how-to-choose', crumb: '机场怎么选' } },
+  ];
+}
+
+const { entryId, crumb } = Astro.props;
+const entry = await getEntry('articles', entryId);
+if (!entry) throw new Error(`Missing article entry: ${entryId}`);
+const { Content, headings } = await entry.render();
+---
+
+<EditorialArticleLayout
+  {...entry.data}
+  headings={headings}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '机场指南', href: '/airport/recommend/' },
+    { name: crumb, href: Astro.url.pathname },
+  ]}
+>
+  <Content />
+</EditorialArticleLayout>

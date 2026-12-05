@@ -1,0 +1,158 @@
+---
+interface Props {
+  placeholder?: string;
+  compact?: boolean;
+}
+
+const {
+  placeholder = '搜索机场推荐、IPLC、原生IP、Clash Verge、小火箭或故障排查...',
+  compact = false,
+} = Astro.props;
+
+const SUGGESTIONS = [
+  { label: '机场推荐总指南', tag: '核心', href: '/airport/recommend/' },
+  { label: '梯子推荐专题', tag: '核心', href: '/ladder/recommend/' },
+  { label: '机场排行榜（动态库）', tag: '排行', href: '/airport/ranking/' },
+  { label: '机场横向对比工具', tag: '对比', href: '/airport/compare/' },
+  { label: '中转机场线路原理', tag: '线路', href: '/routes/relay/' },
+  { label: 'IPLC 国际专线解析', tag: '专线', href: '/routes/iplc/' },
+  { label: 'IEPL 以太网专线', tag: '专线', href: '/routes/iepl/' },
+  { label: '原生 IP 与广播 IP 区别', tag: 'IP', href: '/ip/native/' },
+  { label: '住宅 IP 与双 ISP 风控', tag: 'IP', href: '/ip/residential/' },
+  { label: 'Clash Verge Rev 桌面端教程', tag: '客户端', href: '/clients/clash-verge/' },
+  { label: 'Shadowrocket (小火箭) 教程', tag: 'iOS', href: '/clients/shadowrocket/' },
+  { label: 'sing-box 协议与全平台客户端', tag: '内核', href: '/protocol/sing-box/' },
+  { label: 'v2rayN / v2rayNG 配置指南', tag: '客户端', href: '/clients/v2rayn/' },
+  { label: 'ChatGPT / Claude / Gemini 节点防封', tag: 'AI', href: '/guides/ai-streaming/' },
+  { label: '节点全红超时 / DNS 故障排查', tag: '诊断', href: '/troubleshooting/' },
+];
+---
+
+<div class:list={['field-search', { 'field-search--compact': compact }]} data-search-widget>
+  <form action="/search/" method="get" class="search-form" role="search">
+    <label class="sr-only" for="heroSearchInput">搜索梯子宝典全站内容</label>
+    <input
+      id="heroSearchInput"
+      name="q"
+      type="search"
+      autocomplete="off"
+      placeholder={placeholder}
+      class="search-input"
+      data-search-input
+    />
+    <button type="submit" class="btn search-submit">检索 →</button>
+  </form>
+  <div class="search-suggest" data-search-suggest hidden></div>
+</div>
+
+<script define:vars={{ SUGGESTIONS }}>
+  document.querySelectorAll('[data-search-widget]').forEach((widget) => {
+    const input = widget.querySelector('[data-search-input]');
+    const box = widget.querySelector('[data-search-suggest]');
+    if (!input || !box) return;
+
+    function render(val) {
+      const q = val.trim().toLowerCase();
+      if (!q) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+      }
+      const matches = SUGGESTIONS.filter(
+        (s) => s.label.toLowerCase().includes(q) || s.tag.toLowerCase().includes(q)
+      ).slice(0, 6);
+
+      if (!matches.length) {
+        box.innerHTML = `<a class="suggest-item" href="/search/?q=${encodeURIComponent(val)}"><span>全站检索 “${val.replace(/</g, '&lt;')}”</span><span class="suggest-tag">回车搜索</span></a>`;
+      } else {
+        box.innerHTML = matches
+          .map(
+            (m) =>
+              `<a class="suggest-item" href="${m.href}"><span>${m.label}</span><span class="suggest-tag">${m.tag}</span></a>`
+          )
+          .join('');
+      }
+      box.hidden = false;
+    }
+
+    input.addEventListener('input', (e) => render(e.target.value));
+    input.addEventListener('focus', (e) => {
+      if (e.target.value.trim()) render(e.target.value);
+    });
+    document.addEventListener('click', (e) => {
+      if (!widget.contains(e.target)) box.hidden = true;
+    });
+  });
+</script>
+
+<style>
+  .field-search {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .search-form {
+    display: flex;
+    border: var(--rule-thick);
+    background: var(--color-paper-elevated);
+  }
+
+  .search-input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 0.85rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    min-width: 0;
+  }
+
+  .search-input:focus {
+    outline: none;
+  }
+
+  .search-submit {
+    border: 0;
+    border-left: var(--rule-thick);
+    white-space: nowrap;
+  }
+
+  .search-suggest {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    background: var(--color-paper);
+    border: var(--rule-ink);
+    box-shadow: 5px 5px 0 rgba(23, 23, 23, 0.08);
+    z-index: 40;
+  }
+
+  .search-suggest :global(.suggest-item) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 1rem;
+    border-bottom: var(--rule-thin);
+    font-size: 0.88rem;
+  }
+
+  .search-suggest :global(.suggest-item:last-child) {
+    border-bottom: 0;
+  }
+
+  .search-suggest :global(.suggest-item:hover) {
+    background: var(--color-paper-alt);
+    color: var(--color-vermilion);
+  }
+
+  .search-suggest :global(.suggest-tag) {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-graphite);
+    border: 1px solid var(--color-warm-gray);
+    padding: 0.1rem 0.4rem;
+  }
+</style>

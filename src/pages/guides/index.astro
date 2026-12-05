@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '使用教程', href: '/guides/' },
+];
+
+const GUIDES = [
+  { code: 'GD-01', title: '机场订阅链接怎么使用（格式识别、导入与防泄露）', href: '/guides/subscription-guide/', desc: '区分 Clash YAML、sing-box JSON 与通用 Base64 订阅，解决拉取失败与安全注意。' },
+  { code: 'GD-02', title: '机场流量与倍率计算全解（0.1x–5x）', href: '/guides/traffic-and-multiplier/', desc: '看懂双向计费公式、高倍率折算与后台异常偷跑流量排查。' },
+  { code: 'GD-03', title: 'AI 与流媒体专题（ChatGPT / Claude / Gemini / Netflix）', href: '/guides/ai-streaming/', desc: '地区限制对照、出口 IP 洁净度与防封号固定策略组分流实战。' },
+  { code: 'AR-06', title: '零基础新手机场五步选购指南', href: '/airport/how-to-choose/', desc: '10 分钟完成设备盘点、场景配额、条款核对与首周晚高峰验收。' },
+  { code: 'KN-01', title: '网络基础知识库（TUN / 系统代理 / Fake-IP DNS）', href: '/knowledge/', desc: '理解底层流量接管机制，告别命令行不走代理与 DNS 泄漏。' },
+  { code: 'DG-01', title: '全链路故障诊断手册', href: '/troubleshooting/', desc: '节点全红超时、连上无网与晚高峰掉速的六步系统化排查。' },
+];
+---
+
+<BaseLayout
+  title="机场使用教程与场景指南：订阅导入、流量倍率、AI 防封与排障 | 梯子宝典"
+  description="梯子宝典实用教程总索引：覆盖机场订阅链接使用、双向流量与倍率计算、ChatGPT/Claude/Netflix 分流及全平台配置入门。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:3rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">使用教程</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">PRACTICAL GUIDES &amp; PLAYBOOKS</div>
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">使用教程与场景指南</h1>
+      <p style="max-width:65ch;color:var(--color-graphite-dark);margin:0;">
+        从第一次复制订阅链接，到精准计算倍率、为 Claude/ChatGPT 锁定洁净节点，全部实操指南汇总于此。
+      </p>
+    </header>
+
+    <div style="border-top:var(--rule-thick);">
+      {GUIDES.map((g) => (
+        <a href={g.href} style="display:grid;grid-template-columns:80px 1fr auto;gap:1rem;padding:1.3rem 0.5rem;border-bottom:var(--rule-ink);align-items:center;" class="guide-row">
+          <span class="meta-label" style="color:var(--color-vermilion);font-weight:700;">{g.code}</span>
+          <div>
+            <h2 style="font-size:1.22rem;margin-bottom:0.25rem;">{g.title}</h2>
+            <p style="margin:0;font-size:0.88rem;color:var(--color-graphite-dark);">{g.desc}</p>
+          </div>
+          <span style="font-family:var(--font-mono);color:var(--color-vermilion);">阅读 →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .guide-row:hover { background: var(--color-paper-elevated); }
+</style>

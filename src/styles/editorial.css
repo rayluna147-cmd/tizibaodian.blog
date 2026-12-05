@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Editorial Prose & Article Typography (Magazine Reading Experience)
+   ========================================================================== */
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .article-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.article-prose {
+  max-width: var(--reading-max);
+  font-size: var(--text-md);
+  line-height: 1.85;
+  color: var(--color-ink-soft);
+}
+
+.article-prose h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-top: 3rem;
+  margin-bottom: 1.15rem;
+  padding-top: 1.25rem;
+  border-top: var(--rule-ink);
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.article-prose h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.38rem);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.article-prose h4 {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.article-prose p {
+  margin-bottom: 1.35rem;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 0 0 1.4rem;
+  padding-left: 1.5rem;
+}
+
+.article-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.article-prose li::marker {
+  color: var(--color-vermilion);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.article-prose a {
+  color: var(--color-vermilion-dark);
+  border-bottom: 1px solid rgba(200, 59, 45, 0.35);
+}
+
+.article-prose a:hover {
+  border-bottom-color: var(--color-vermilion);
+}
+
+.article-prose blockquote {
+  margin: 1.75rem 0;
+  padding: 1rem 1.5rem;
+  border-left: 3px solid var(--color-vermilion);
+  background: var(--color-paper-alt);
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+}
+
+.article-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1.75rem;
+  font-size: var(--text-sm);
+  border-top: var(--rule-thick);
+  border-bottom: var(--rule-ink);
+  display: block;
+  overflow-x: auto;
+}
+
+.article-prose th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  background: var(--color-paper-alt);
+  border-bottom: var(--rule-ink);
+  white-space: nowrap;
+}
+
+.article-prose td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: var(--rule-thin);
+  vertical-align: top;
+}
+
+.article-prose pre {
+  background: var(--color-paper-elevated) !important;
+  border: var(--rule-thin);
+  border-left: 3px solid var(--color-ink);
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-block: 1.5rem;
+}
+
+.article-prose :not(pre) > code {
+  background: var(--color-paper-alt);
+  padding: 0.12rem 0.38rem;
+  font-size: 0.88em;
+  border: 1px solid var(--color-warm-gray);
+}
+
+/* Direct Answer Lead Box (GEO / AEO) */
+.direct-answer {
+  border: var(--rule-ink);
+  background: var(--color-paper-elevated);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2.25rem;
+  position: relative;
+}
+
+.direct-answer::before {
+  content: "DIRECT ANSWER / 核心结论";
+  position: absolute;
+  top: -0.65rem;
+  left: 1.25rem;
+  background: var(--color-vermilion);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  padding: 0.15rem 0.55rem;
+}
+
+.direct-answer p:last-child {
+  margin-bottom: 0;
+}
+
+/* Sticky Table of Contents Sidebar */
+.toc-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+  border-top: var(--rule-thick);
+  padding-top: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .toc-sidebar {
+    position: static;
+    border: var(--rule-thin);
+    padding: 1.25rem;
+    background: var(--color-paper-alt);
+    margin-bottom: 2rem;
+    order: -1;
+  }
+}
+
+.toc-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-graphite);
+  margin-bottom: 0.85rem;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--color-warm-gray);
+}
+
+.toc-item a {
+  display: block;
+  padding: 0.32rem 0 0.32rem 0.9rem;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--color-graphite-dark);
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+}
+
+.toc-item--h3 a {
+  padding-left: 1.6rem;
+  font-size: 0.72rem;
+}
+
+.toc-item a:hover,
+.toc-item a.is-active {
+  color: var(--color-vermilion);
+  border-left-color: var(--color-vermilion);
+  font-weight: 600;
+}
+
+/* FAQ Accordion */
+.faq-section {
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: var(--rule-thick);
+}
+
+.faq-item {
+  border-bottom: var(--rule-thin);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.1rem 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--color-vermilion);
+  flex-shrink: 0;
+  transition: transform var(--dur-fast);
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding-bottom: 1.25rem;
+  color: var(--color-ink-soft);
+  font-size: var(--text-base);
+}

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '关于本站', href: '/about/' },
+  { name: '编辑原则', href: '/about/editorial-policy/' },
+];
+---
+
+<BaseLayout
+  title="编辑原则与资料来源分级规范 | 梯子宝典 TIZI BAODIAN"
+  description="公开梯子宝典的内容采编标准、六级证据状态标识、历史软件安全提示规则与持续更新机制。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:4rem;max-width:860px;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <a href="/about/">关于本站</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">编辑原则</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">EDITORIAL POLICY</div>
+      <h1 class="chapter-title">编辑原则与资料分级规范</h1>
+    </header>
+
+    <div class="article-prose">
+      <h2>1. 实事求是，绝不虚构</h2>
+      <p>
+        梯子宝典拒绝编造不存在的评测实验室人员头衔、虚构用户评论、伪造测速截图或夸大商家运营年限。凡属于尚未核实或尚未获取真实资料的品牌槽位，一律保持 <code>draft</code> 草稿状态，不参与公开排行、不生成虚构价格页。
+      </p>
+      <h2>2. 六级资料来源清晰标注</h2>
+      <p>
+        我们在品牌数据库与专题中严格区分：<strong>官方资料</strong>、<strong>用户提供资料</strong>、<strong>历史记录</strong>、<strong>当前核实资料</strong>、<strong>本站独立测试</strong> 与 <strong>待核实</strong>。商家官网宣传语绝不被改写为本站的独立实测结论。
+      </p>
+      <h2>3. 软件安全与维护状态透明</h2>
+      <p>
+        所有客户端百科均提供官方 GitHub 仓库或官方应用商店地址。对于已停止维护的历史项目（例如 Clash for Windows、ShadowsocksR），我们明确标注停更状态与安全迁移路径，绝不将过时项目伪装为当前主力软件。
+      </p>
+      <h2>4. 持续修订与时间戳机制</h2>
+      <p>
+        每篇核心专题与每条品牌记录均标明最近更新日期（<code>lastUpdated</code>）。当协议标准、客户端版本或品牌套餐发生重大变更时，优先更新单一数据源并同步修订对应正文。
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,170 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import {
+  getPublishedBrands,
+  VERIFICATION_LABELS,
+  STATUS_LABELS,
+  type BrandRecord,
+} from '@data/brands/index';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+export async function getStaticPaths() {
+  const published = getPublishedBrands();
+  return published.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const allPublished = getPublishedBrands();
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌档案库', href: '/brands/' },
+  { name: brand.brandName, href: `/brands/${brand.slug}/` },
+];
+---
+
+<BaseLayout
+  title={`${brand.brandName} 完整套餐价格、优惠码 ${brand.promoCode ?? ''} 与档案评测 | 梯子宝典`}
+  description={`${brand.brandName}（梯子宝典排名第 ${brand.commercialPriority} 位）完整品牌档案：${brand.featuredPlanSummary}，专属优惠码 ${brand.promoCode ?? ''}。`}
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:4rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <a href="/brands/">品牌档案库</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">{brand.brandName}</span>
+    </nav>
+
+    <header style="padding-bottom:1.75rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-bottom:0.85rem;align-items:center;">
+        <span class="stamp stamp--filled">RANK #{String(brand.commercialPriority).padStart(2, '0')}</span>
+        <span class="stamp stamp--vermilion">{brand.brandId.toUpperCase()}</span>
+        <span class="stamp">{STATUS_LABELS[brand.status]}</span>
+        <span class="stamp stamp--muted">{VERIFICATION_LABELS[brand.verificationStatus]}</span>
+        {brand.isSponsored && <span class="stamp stamp--vermilion">含推广链接 (sponsored)</span>}
+      </div>
+
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">{brand.brandName} — 品牌档案与套餐价格表</h1>
+      <p style="max-width:68ch;color:var(--color-ink-soft);margin-bottom:1rem;">{brand.description}</p>
+
+      <div class="callout" style="margin-block:1.25rem;">
+        <div class="callout-title">RANKING RATIONALE / 排在第 {brand.commercialPriority} 位的原因</div>
+        <p style="margin:0;">{brand.rankingReason}</p>
+      </div>
+
+      <div style="display:flex;gap:0.85rem;flex-wrap:wrap;align-items:center;margin-top:1.25rem;">
+        {brand.affiliateUrl && (
+          <a
+            href={brand.affiliateUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored nofollow"
+            class="btn"
+          >
+            前往 {brand.brandName} 官网注册 (sponsored) ↗
+          </a>
+        )}
+        {brand.promoCode && (
+          <button type="button" class="btn btn--outline" id="copyBrandPromo" data-code={brand.promoCode}>
+            专属优惠码：<strong>{brand.promoCode}</strong>（点击复制）
+          </button>
+        )}
+        {brand.reviewSlug && (
+          <a href={`/reviews/${brand.reviewSlug}/`} class="btn btn--outline">
+            阅读 5,000 字深度测评 →
+          </a>
+        )}
+      </div>
+    </header>
+
+    {brand.plans.length > 0 && (
+      <section style="margin-bottom:2.75rem;">
+        <span class="chapter-kicker">PRICING TABLE (PRE-DISCOUNT ORIGINAL PRICES)</span>
+        <h2 style="font-size:1.65rem;margin-bottom:0.5rem;">{brand.brandName} 全部套餐价格表（打折前原价）</h2>
+        <p style="font-size:0.88rem;color:var(--color-graphite-dark);margin-bottom:1rem;">
+          以下价格均为打折前原价，下单结算时输入专属优惠码 <code>{brand.promoCode}</code> 可享对应折扣；实时库存与节点规则请以官网购买页为准。
+        </p>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>套餐名称</th>
+                <th>月付原价</th>
+                <th>年付 / 一次性原价</th>
+                <th>流量配额</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brand.plans.map((p) => (
+                <tr style={p.recommended ? 'background:rgba(200,59,45,0.06);' : ''}>
+                  <td>
+                    <strong>{p.name}</strong>
+                    {p.recommended && <span class="stamp stamp--vermilion" style="margin-left:0.5rem;">推荐</span>}
+                  </td>
+                  <td>{p.monthlyPrice !== null ? `¥${p.monthlyPrice} / 月` : '—'}</td>
+                  <td>{p.annualPrice !== null ? `¥${p.annualPrice}` : '—'}</td>
+                  <td><strong>{p.trafficLabel}</strong></td>
+                  <td style="font-size:0.84rem;color:var(--color-graphite-dark);">{p.notes || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <section style="margin-bottom:2.75rem;">
+      <h2 style="font-size:1.5rem;margin-bottom:1rem;">档案参数与证据状态</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr><th>品牌定位</th><td>{brand.brandPosition}</td></tr>
+            <tr><th>专属优惠码</th><td><code>{brand.promoCode || '暂无'}</code></td></tr>
+            <tr><th>首推套餐亮点</th><td>{brand.featuredPlanSummary}</td></tr>
+            <tr><th>计费周期</th><td>{brand.trafficCycle}</td></tr>
+            <tr><th>支持平台</th><td>{brand.platforms.join(' · ')}</td></tr>
+            <tr><th>性能实测状态</th><td>{brand.performance.speedSummary}（{VERIFICATION_LABELS[brand.performance.testStatus]}）</td></tr>
+            <tr><th>资料核实状态</th><td>{VERIFICATION_LABELS[brand.verificationStatus]}（完整度 {brand.completenessScore}%）</td></tr>
+            <tr><th>最后更新时间</th><td>{brand.lastUpdated}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="border-top:var(--rule-thick);padding-top:1.75rem;">
+      <span class="meta-label">ALL 6 RANKED BRANDS / 切换查看其他排名品牌</span>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.75rem;margin-top:1rem;">
+        {allPublished.map((other) => (
+          <a
+            href={`/brands/${other.slug}/`}
+            style={`border:var(--rule-ink);padding:0.9rem 1rem;background:${other.slug === brand.slug ? 'var(--color-ink)' : 'var(--color-paper-elevated)'};color:${other.slug === brand.slug ? 'var(--color-paper)' : 'var(--color-ink)'};display:block;`}
+          >
+            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--color-vermilion);">
+              #{String(other.commercialPriority).padStart(2, '0')} · {other.promoCode}
+            </div>
+            <strong style="font-family:var(--font-serif);font-size:1.05rem;">{other.brandName}</strong>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const copyBtn = document.getElementById('copyBrandPromo');
+  copyBtn?.addEventListener('click', async () => {
+    const code = copyBtn.getAttribute('data-code') || '';
+    try {
+      await navigator.clipboard.writeText(code);
+      copyBtn.innerHTML = `已复制优惠码：<strong>${code}</strong> ✓`;
+    } catch {
+      window.prompt('优惠码：', code);
+    }
+  });
+</script>

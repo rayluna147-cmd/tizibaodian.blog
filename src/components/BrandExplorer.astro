@@ -1,0 +1,454 @@
+---
+import {
+  getAllBrands,
+  getBrandStats,
+  STATUS_LABELS,
+  VERIFICATION_LABELS,
+} from '@data/brands/index';
+
+interface Props {
+  mode?: 'archive' | 'ranking' | 'compare';
+}
+
+const { mode = 'archive' } = Astro.props;
+const brands = getAllBrands();
+const stats = getBrandStats();
+---
+
+<section class="brand-explorer" data-brand-explorer>
+  <!-- Summary Bar -->
+  <div class="explorer-stats">
+    <div class="stat-cell">
+      <span class="meta-label">DATABASE CAPACITY</span>
+      <strong>无限扩展（动态 JSON）</strong>
+    </div>
+    <div class="stat-cell">
+      <span class="meta-label">RANKED BRANDS</span>
+      <strong class="text-vermilion">已收录公开 {stats.published} 家</strong>
+    </div>
+    <div class="stat-cell">
+      <span class="meta-label">TOP PICK / 首推年付</span>
+      <strong>#01 光年梯 · #02 极连云</strong>
+    </div>
+    <div class="stat-cell">
+      <span class="meta-label">DISCLOSURE / 披露原则</span>
+      <strong>推广链接均标 sponsored</strong>
+    </div>
+  </div>
+
+  <!-- Filter Controls -->
+  <div class="explorer-controls" role="region" aria-label="品牌数据库筛选器">
+    <div class="control-group">
+      <label for="brandSearch" class="meta-label">关键词 / 优惠码检索</label>
+      <input id="brandSearch" type="search" placeholder="光年梯 / 极连云 / 年付 / 不限时 / 优惠码" data-filter-q />
+    </div>
+    <div class="control-group">
+      <label for="brandPrice" class="meta-label">月付入门预算上限</label>
+      <select id="brandPrice" data-filter-price>
+        <option value="">不限价格</option>
+        <option value="15">≤ ¥15 / 月起步</option>
+        <option value="18">≤ ¥18 / 月起步</option>
+        <option value="25">≤ ¥25 / 月起步</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="brandCycle" class="meta-label">计费特色</label>
+      <select id="brandCycle" data-filter-cycle>
+        <option value="">全部计费形态</option>
+        <option value="年付">含限时年付小包</option>
+        <option value="不限时">含不限时按量包</option>
+        <option value="月付">常规月付阶梯</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="brandStatus" class="meta-label">档案状态</label>
+      <select id="brandStatus" data-filter-status>
+        <option value="">全部状态</option>
+        <option value="published">仅看已公开收录</option>
+        <option value="draft">仅看待配置草稿</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Brand Directory Table / Index -->
+  <div class="spec-table-wrap">
+    <table class="spec-table" id="brandDirectoryTable">
+      <thead>
+        <tr>
+          {mode === 'compare' && <th>勾选对比</th>}
+          <th>排名</th>
+          <th>品牌名称 / 定位与排名原因</th>
+          <th>起步价 / 首推套餐</th>
+          <th>专属优惠码</th>
+          <th>核实来源</th>
+          <th>快捷入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {brands.map((b, idx) => (
+          <tr
+            data-brand-row
+            data-id={b.brandId}
+            data-name={`${b.brandName} ${b.brandId} ${b.aliases.join(' ')} ${b.promoCode || ''} ${b.featuredPlanSummary} ${b.trafficCycle}`.toLowerCase()}
+            data-cycle={b.trafficCycle}
+            data-price={b.monthlyPrice ?? ''}
+            data-status={b.status}
+          >
+            {mode === 'compare' && (
+              <td>
+                <input
+                  type="checkbox"
+                  aria-label={`勾选对比 ${b.brandName}`}
+                  data-compare-check
+                  value={b.brandId}
+                  checked={idx < 3}
+                />
+              </td>
+            )}
+            <td>
+              <span class="rank-badge">#{String(b.commercialPriority ?? idx + 1).padStart(2, '0')}</span>
+            </td>
+            <td>
+              {b.status === 'published' ? (
+                <a href={`/brands/${b.slug}/`} class="brand-name-link">{b.brandName}</a>
+              ) : (
+                <span class="brand-name-draft">{b.brandName}</span>
+              )}
+              <span class:list={['stamp', b.status === 'published' ? 'stamp--vermilion' : 'stamp--muted']} style="margin-left:0.5rem;">
+                {STATUS_LABELS[b.status]}
+              </span>
+              <div class="brand-pos">{b.brandPosition}</div>
+              {b.rankingReason && <div class="brand-reason">{b.rankingReason}</div>}
+            </td>
+            <td>
+              <div style="font-weight:700;">
+                {b.annualPrice ? `年付 ¥${b.annualPrice}/年起` : ''}
+                {b.annualPrice && b.monthlyPrice ? ' · ' : ''}
+                {b.monthlyPrice !== null ? `月付 ¥${b.monthlyPrice}/月起` : '待补充'}
+              </div>
+              <div class="brand-pos">{b.featuredPlanSummary}</div>
+            </td>
+            <td>
+              {b.promoCode ? (
+                <button
+                  type="button"
+                  class="promo-copy-btn"
+                  data-copy-promo={b.promoCode}
+                  title="点击复制优惠码"
+                >
+                  <code>{b.promoCode}</code>
+                  <span>复制</span>
+                </button>
+              ) : (
+                <span class="meta-label">暂无</span>
+              )}
+            </td>
+            <td>
+              <div>{VERIFICATION_LABELS[b.verificationStatus]}</div>
+              <div class="meta-label">完整度 {b.completenessScore}%</div>
+            </td>
+            <td>
+              <div class="action-col">
+                {b.affiliateUrl && (
+                  <a
+                    href={b.affiliateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored nofollow"
+                    class="btn btn--sm"
+                  >
+                    官网注册 ↗
+                  </a>
+                )}
+                {b.reviewSlug && (
+                  <a href={`/reviews/${b.reviewSlug}/`} class="btn btn--outline btn--sm">
+                    深度测评 →
+                  </a>
+                )}
+                {b.status === 'published' && (
+                  <a href={`/brands/${b.slug}/`} class="meta-label" style="text-decoration:underline;">
+                    查看全档套餐
+                  </a>
+                )}
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="empty-filter-msg" data-empty-msg hidden>当前筛选条件下暂无匹配品牌记录，请放宽筛选条件。</p>
+
+  {mode === 'compare' && (
+    <div class="compare-tray" data-compare-tray>
+      <div class="compare-tray-head">
+        <span class="meta-label">SIDE-BY-SIDE COMPARISON / 多品牌实时对比矩阵</span>
+        <button type="button" class="btn btn--outline btn--sm" data-compare-clear>清空已选</button>
+      </div>
+      <div class="compare-output" data-compare-output></div>
+    </div>
+  )}
+</section>
+
+<script define:vars={{ brandsJson: JSON.stringify(brands) }}>
+  const allBrands = JSON.parse(brandsJson);
+
+  // One-click promo code copy
+  document.querySelectorAll('[data-copy-promo]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-copy-promo') || '';
+      try {
+        await navigator.clipboard.writeText(code);
+        const span = btn.querySelector('span');
+        if (span) {
+          span.textContent = '已复制 ✓';
+          setTimeout(() => (span.textContent = '复制'), 1600);
+        }
+      } catch {
+        window.prompt('优惠码：', code);
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-brand-explorer]').forEach((root) => {
+    const qInput = root.querySelector('[data-filter-q]');
+    const priceSel = root.querySelector('[data-filter-price]');
+    const cycleSel = root.querySelector('[data-filter-cycle]');
+    const statusSel = root.querySelector('[data-filter-status]');
+    const rows = Array.from(root.querySelectorAll('[data-brand-row]'));
+    const emptyMsg = root.querySelector('[data-empty-msg]');
+
+    function applyFilter() {
+      const q = (qInput?.value || '').trim().toLowerCase();
+      const maxPrice = priceSel?.value ? Number(priceSel.value) : null;
+      const cycle = cycleSel?.value || '';
+      const status = statusSel?.value || '';
+
+      let visibleCount = 0;
+      rows.forEach((tr) => {
+        const nameData = tr.getAttribute('data-name') || '';
+        const cycleData = tr.getAttribute('data-cycle') || '';
+        const priceAttr = tr.getAttribute('data-price') || '';
+        const statusData = tr.getAttribute('data-status') || '';
+
+        let ok = true;
+        if (q && !nameData.includes(q)) ok = false;
+        if (cycle && !cycleData.includes(cycle)) ok = false;
+        if (maxPrice !== null) {
+          if (!priceAttr || Number(priceAttr) > maxPrice) ok = false;
+        }
+        if (status && statusData !== status) ok = false;
+
+        tr.hidden = !ok;
+        if (ok) visibleCount++;
+      });
+
+      if (emptyMsg) emptyMsg.hidden = visibleCount > 0;
+    }
+
+    qInput?.addEventListener('input', applyFilter);
+    priceSel?.addEventListener('change', applyFilter);
+    cycleSel?.addEventListener('change', applyFilter);
+    statusSel?.addEventListener('change', applyFilter);
+
+    // Multi-brand Comparison Matrix
+    const checkboxes = Array.from(root.querySelectorAll('[data-compare-check]'));
+    const compareOut = root.querySelector('[data-compare-output]');
+    const clearBtn = root.querySelector('[data-compare-clear]');
+
+    function renderCompare() {
+      if (!compareOut) return;
+      const selectedIds = checkboxes.filter((c) => c.checked).map((c) => c.value);
+      if (selectedIds.length === 0) {
+        compareOut.innerHTML =
+          '<p style="margin:0;font-size:0.88rem;color:var(--color-graphite);">请在上方表格中勾选 2 家及以上品牌，下方将实时生成横向参数对照表。</p>';
+        return;
+      }
+      const picked = allBrands.filter((b) => selectedIds.includes(b.brandId));
+      const fields = [
+        ['综合推荐顺位', (b) => `第 ${b.commercialPriority} 名`],
+        ['专属优惠码', (b) => (b.promoCode ? `<code>${b.promoCode}</code>` : '暂无')],
+        ['首推核心亮点', (b) => b.featuredPlanSummary],
+        ['月付入门价（原价）', (b) => (b.monthlyPrice !== null ? `¥${b.monthlyPrice}/月起` : '待补充')],
+        ['限时年付价（原价）', (b) => (b.annualPrice !== null ? `¥${b.annualPrice}/年` : '暂无限时年付小包')],
+        ['流量覆盖区间', (b) => b.traffic],
+        ['计费形态', (b) => b.trafficCycle],
+        ['全部套餐档位数', (b) => `${b.plans.length} 档`],
+        ['官网通道', (b) => (b.affiliateUrl ? `<a href="${b.affiliateUrl}" target="_blank" rel="noopener noreferrer sponsored nofollow" style="color:var(--color-vermilion);text-decoration:underline;">直达官网 (sponsored) ↗</a>` : '—')],
+      ];
+
+      compareOut.innerHTML = `
+        <div class="spec-table-wrap" style="margin:0;">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>对比项</th>
+                ${picked.map((b) => `<th>#${b.commercialPriority} ${b.brandName}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${fields
+                .map(
+                  ([label, fn]) => `
+                <tr>
+                  <td><strong>${label}</strong></td>
+                  ${picked.map((b) => `<td>${fn(b)}</td>`).join('')}
+                </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', renderCompare));
+    clearBtn?.addEventListener('click', () => {
+      checkboxes.forEach((cb) => (cb.checked = false));
+      renderCompare();
+    });
+    renderCompare();
+  });
+</script>
+
+<style>
+  .explorer-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    border: var(--rule-ink);
+    background: var(--color-paper-elevated);
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-cell {
+    padding: 1rem 1.25rem;
+    border-right: var(--rule-thin);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat-cell:last-child {
+    border-right: 0;
+  }
+
+  .text-vermilion {
+    color: var(--color-vermilion);
+  }
+
+  .explorer-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    background: var(--color-paper-alt);
+    border: var(--rule-thin);
+    margin-bottom: 1.5rem;
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .control-group input,
+  .control-group select {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--color-ink);
+    background: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    color: var(--color-ink);
+  }
+
+  .rank-badge {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-vermilion);
+  }
+
+  .brand-name-link {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .brand-name-link:hover {
+    color: var(--color-vermilion);
+  }
+
+  .brand-name-draft {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--color-ink-soft);
+  }
+
+  .brand-pos {
+    font-size: 0.8rem;
+    color: var(--color-graphite-dark);
+    margin-top: 0.2rem;
+  }
+
+  .brand-reason {
+    font-size: 0.78rem;
+    color: var(--color-graphite);
+    margin-top: 0.35rem;
+    max-width: 44ch;
+    line-height: 1.55;
+  }
+
+  .promo-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px dashed var(--color-vermilion);
+    background: var(--color-paper-elevated);
+    cursor: pointer;
+    font-size: 0.78rem;
+  }
+
+  .promo-copy-btn code {
+    font-weight: 700;
+    color: var(--color-vermilion);
+  }
+
+  .promo-copy-btn:hover {
+    background: var(--color-vermilion);
+    color: var(--color-paper);
+  }
+
+  .promo-copy-btn:hover code {
+    color: var(--color-paper);
+  }
+
+  .action-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-start;
+  }
+
+  .empty-filter-msg {
+    padding: 1.5rem;
+    text-align: center;
+    border: var(--rule-thin);
+    color: var(--color-graphite);
+  }
+
+  .compare-tray {
+    margin-top: 2rem;
+    border: var(--rule-thick);
+    padding: 1.25rem 1.5rem;
+    background: var(--color-paper-elevated);
+  }
+
+  .compare-tray-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+</style>

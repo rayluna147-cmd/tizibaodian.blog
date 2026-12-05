@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandExplorer from '@components/BrandExplorer.astro';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌档案库', href: '/brands/' },
+];
+---
+
+<BaseLayout
+  title="品牌档案数据库：机场品牌动态索引、筛选与资料核实状态 | 梯子宝典"
+  description="梯子宝典可扩展机场品牌档案库：统一维护品牌定位、套餐价格、流量倍率、线路与协议、核实来源与更新日志，支持无限新增品牌。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:3rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">品牌档案库</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">BRAND ARCHIVE DATABASE / UNLIMITED SCHEMA</div>
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">机场品牌档案数据库</h1>
+      <p style="max-width:68ch;color:var(--color-graphite-dark);margin:0;">
+        全站所有品牌展示、价格表、排行榜与对比工具均指向此处单一数据源（<code>src/data/brands/records/</code>）。
+        首批配置 6 个待核实槽位（<code>brand-01</code> 至 <code>brand-06</code>），后续可无限扩展任意数量品牌。
+      </p>
+    </header>
+
+    <BrandExplorer mode="archive" />
+  </div>
+</BaseLayout>

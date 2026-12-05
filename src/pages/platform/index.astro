@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '系统教程', href: '/platform/' },
+];
+
+const PLATFORMS = [
+  { code: 'OS-01', name: 'Windows 10 / 11', href: '/platform/windows/', rec: 'Clash Verge Rev · v2rayN', desc: '系统代理、Service Mode TUN 虚拟网卡、WSL2 与端口冲突排查。' },
+  { code: 'OS-02', name: 'macOS (M系列 / Intel)', href: '/platform/mac/', rec: 'Clash Verge Rev · Stash · SFM', desc: 'Apple Silicon 原生适配、Gatekeeper 放行与 zsh 终端代理。' },
+  { code: 'OS-03', name: 'Android 安卓', href: '/platform/android/', rec: 'v2rayNG · sing-box SFA', desc: '分应用代理与国产系统（澎湃/鸿蒙/ColorOS）防杀后台保活。' },
+  { code: 'OS-04', name: 'iOS / iPadOS', href: '/platform/ios/', rec: 'Shadowrocket · Stash · Quantumult X', desc: '海外区 Apple ID 安全边界、四大客户端对比与 50MB 内存红线。' },
+  { code: 'OS-05', name: 'Linux 桌面与服务器', href: '/platform/linux/', rec: 'sing-box · Mihomo · Clash Verge', desc: '桌面发行版 GUI、无头服务器 systemd 守护进程与 Git/Docker 代理。' },
+];
+---
+
+<BaseLayout
+  title="全操作系统机场与代理教程：Windows、macOS、Android、iOS 与 Linux | 梯子宝典"
+  description="覆盖五大主流操作系统的机场与代理客户端配置专题：按设备直达最匹配的开源与商业客户端安装、分流与系统级调优教程。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:3rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">系统教程</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">OPERATING SYSTEM PLAYBOOKS</div>
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">全操作系统配置教程</h1>
+      <p style="max-width:65ch;color:var(--color-graphite-dark);margin:0;">
+        不同系统在网络接管方式、应用商店限制与后台策略上差异巨大。请选择你当前使用的操作系统：
+      </p>
+    </header>
+
+    <div style="border-top:var(--rule-thick);">
+      {PLATFORMS.map((p) => (
+        <a href={p.href} style="display:grid;grid-template-columns:80px 240px 1fr auto;gap:1.25rem;padding:1.35rem 0.5rem;border-bottom:var(--rule-ink);align-items:center;" class="plat-row">
+          <span class="meta-label" style="color:var(--color-vermilion);font-weight:700;">{p.code}</span>
+          <div>
+            <h2 style="font-size:1.3rem;">{p.name}</h2>
+            <div class="meta-label">{p.rec}</div>
+          </div>
+          <p style="margin:0;font-size:0.9rem;color:var(--color-graphite-dark);">{p.desc}</p>
+          <span style="font-family:var(--font-mono);color:var(--color-vermilion);">进入 →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .plat-row:hover { background: var(--color-paper-elevated); }
+  @media (max-width: 820px) {
+    .plat-row { grid-template-columns: 1fr !important; gap: 0.45rem !important; }
+  }
+</style>

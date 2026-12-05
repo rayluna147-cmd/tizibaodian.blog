@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '关于本站', href: '/about/' },
+  { name: '联系与勘误', href: '/about/contact/' },
+];
+---
+
+<BaseLayout
+  title="联系我们与资料勘误 | 梯子宝典 TIZI BAODIAN"
+  description="联系梯子宝典编辑部提交技术词条勘误、客户端维护状态更新或品牌档案资料核验。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:4rem;max-width:860px;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <a href="/about/">关于本站</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">联系与勘误</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">CONTACT &amp; CORRECTIONS</div>
+      <h1 class="chapter-title">联系与资料勘误</h1>
+    </header>
+
+    <div class="article-prose">
+      <p>
+        如果您发现本站任何技术词条存在过时信息、客户端官方仓库地址变动，或需要补充/更新已收录品牌的真实套餐条款，欢迎通过以下方式联系编辑部：
+      </p>
+      <div class="callout callout--neutral">
+        <div class="callout-title">EDITORIAL DESK / 编辑部联络</div>
+        <p style="margin:0;">
+          电子邮箱：<code>{SITE.contactEmail}</code><br />
+          官方网站：<code>{SITE.domain}</code>
+        </p>
+      </div>
+      <p>
+        提交品牌档案资料时，请尽量附带官方公开价格页说明、真实线路架构与协议清单，以便编辑部按 <a href="/about/editorial-policy/">资料分级规范</a> 完成核验入库。
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,204 @@
+---
+interface Props {
+  type:
+    | 'hero-network'
+    | 'route-compare'
+    | 'relay-flow'
+    | 'iplc-flow'
+    | 'protocol-stack'
+    | 'tun-vs-proxy'
+    | 'dns-flow';
+  caption?: string;
+}
+
+const { type, caption } = Astro.props;
+---
+
+<figure class="tech-diagram svg-draw reveal" role="group" aria-label={caption || '技术架构图解'}>
+  {type === 'hero-network' && (
+    <svg viewBox="0 0 560 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="梯子宝典跨境网络拓扑图解">
+      <!-- Swiss Grid Background -->
+      <g stroke="#D4CDBF" stroke-width="0.75">
+        <line x1="0" y1="60" x2="560" y2="60" />
+        <line x1="0" y1="120" x2="560" y2="120" />
+        <line x1="0" y1="180" x2="560" y2="180" />
+        <line x1="0" y1="240" x2="560" y2="240" />
+        <line x1="0" y1="300" x2="560" y2="300" />
+        <line x1="112" y1="0" x2="112" y2="360" />
+        <line x1="224" y1="0" x2="224" y2="360" />
+        <line x1="336" y1="0" x2="336" y2="360" />
+        <line x1="448" y1="0" x2="448" y2="360" />
+      </g>
+      <!-- Labels -->
+      <text x="16" y="24" fill="#77756E" font-family="monospace" font-size="10">FIG 01. CROSS-BORDER ROUTING TOPOLOGY</text>
+      <text x="430" y="24" fill="#C83B2D" font-family="monospace" font-size="10">SCALE 1:1 / REV.26</text>
+
+      <!-- Clean Legend Strip (Zero overlap with node boxes) -->
+      <g font-family="monospace" font-size="9">
+        <line x1="24" y1="46" x2="48" y2="46" stroke="#C83B2D" stroke-width="2.5" />
+        <text x="54" y="49" fill="#C83B2D" font-weight="700">IEPL/IPLC PRIVATE LINE</text>
+        <line x1="205" y1="46" x2="229" y2="46" stroke="#171717" stroke-width="2" />
+        <text x="235" y="49" fill="#171717" font-weight="700">BGP RELAY</text>
+        <line x1="322" y1="46" x2="346" y2="46" stroke="#77756E" stroke-width="1.5" stroke-dasharray="4 3" />
+        <text x="352" y="49" fill="#77756E">PUBLIC DIRECT (PEAK CONGESTION)</text>
+      </g>
+
+      <!-- Path 1: IEPL / IPLC Private Line (Vermilion) -->
+      <path d="M 78 112 L 176 112 M 244 112 L 316 98 M 386 98 L 466 98" stroke="#C83B2D" stroke-width="2.5" />
+
+      <!-- Path 2: BGP Relay (Ink) -->
+      <path d="M 78 176 L 176 176 M 244 176 L 316 176 M 386 176 L 466 176" stroke="#171717" stroke-width="2" />
+
+      <!-- Path 3: Direct Public (Graphite dashed) -->
+      <path d="M 78 262 Q 272 325 466 262" stroke="#77756E" stroke-width="1.5" stroke-dasharray="5 5" />
+
+      <!-- Nodes -->
+      <g>
+        <rect x="24" y="88" width="54" height="194" fill="#F8F6F0" stroke="#171717" stroke-width="1.6" />
+        <text x="51" y="176" fill="#171717" font-family="monospace" font-size="10" text-anchor="middle" font-weight="700">CLIENT</text>
+        <text x="51" y="192" fill="#77756E" font-family="monospace" font-size="8" text-anchor="middle">MIHOMO</text>
+        <text x="51" y="204" fill="#77756E" font-family="monospace" font-size="8" text-anchor="middle">SING-BOX</text>
+
+        <rect x="176" y="92" width="68" height="106" fill="#F2EFE7" stroke="#171717" stroke-width="1.6" />
+        <text x="210" y="140" fill="#171717" font-family="monospace" font-size="10" text-anchor="middle" font-weight="700">CN INGRESS</text>
+        <text x="210" y="156" fill="#C83B2D" font-family="monospace" font-size="8" text-anchor="middle">3-NET BGP</text>
+
+        <rect x="316" y="76" width="70" height="128" fill="#F2EFE7" stroke="#171717" stroke-width="1.6" />
+        <text x="351" y="136" fill="#171717" font-family="monospace" font-size="10" text-anchor="middle" font-weight="700">EXIT NODE</text>
+        <text x="351" y="152" fill="#77756E" font-family="monospace" font-size="8" text-anchor="middle">NATIVE / ISP</text>
+
+        <rect x="466" y="76" width="70" height="206" fill="#171717" />
+        <text x="501" y="170" fill="#F2EFE7" font-family="monospace" font-size="10" text-anchor="middle" font-weight="700">GLOBAL</text>
+        <text x="501" y="186" fill="#E36C36" font-family="monospace" font-size="8" text-anchor="middle">WEB / AI</text>
+        <text x="501" y="200" fill="#D4CDBF" font-family="monospace" font-size="8" text-anchor="middle">STREAMING</text>
+      </g>
+
+      <!-- Markers -->
+      <circle cx="176" cy="112" r="3.5" fill="#C83B2D" />
+      <circle cx="316" cy="98" r="3.5" fill="#C83B2D" />
+      <circle cx="176" cy="176" r="3" fill="#171717" />
+      <circle cx="316" cy="176" r="3" fill="#171717" />
+    </svg>
+  )}
+
+  {(type === 'route-compare' || type === 'relay-flow' || type === 'iplc-flow') && (
+    <svg viewBox="0 0 760 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="直连、中转与专线数据包路径对比图">
+      <rect x="1" y="1" width="758" height="248" fill="#F8F6F0" stroke="#171717" stroke-width="1.2" />
+      <text x="20" y="26" fill="#77756E" font-family="monospace" font-size="11">FIELD DIAGRAM — PACKET TRANSIT ARCHITECTURE COMPARISON</text>
+
+      <!-- Row 1: Direct -->
+      <text x="20" y="72" fill="#77756E" font-family="monospace" font-size="11" font-weight="700">01 DIRECT</text>
+      <rect x="120" y="54" width="110" height="28" fill="#F2EFE7" stroke="#77756E" />
+      <text x="175" y="72" fill="#171717" font-family="sans-serif" font-size="11" text-anchor="middle">本地宽带</text>
+      <path d="M 230 68 L 510 68" stroke="#77756E" stroke-width="1.5" stroke-dasharray="5 4" />
+      <text x="370" y="60" fill="#77756E" font-family="sans-serif" font-size="10" text-anchor="middle">公网普通国际出口（晚高峰易拥堵）</text>
+      <rect x="510" y="54" width="110" height="28" fill="#F2EFE7" stroke="#77756E" />
+      <text x="565" y="72" fill="#171717" font-family="sans-serif" font-size="11" text-anchor="middle">海外落地机</text>
+      <path d="M 620 68 L 675 68" stroke="#77756E" stroke-width="1.5" />
+      <rect x="675" y="54" width="65" height="28" fill="#171717" />
+      <text x="707" y="72" fill="#F2EFE7" font-family="monospace" font-size="10" text-anchor="middle">TARGET</text>
+
+      <!-- Row 2: BGP Relay -->
+      <text x="20" y="138" fill="#171717" font-family="monospace" font-size="11" font-weight="700">02 RELAY/BGP</text>
+      <rect x="120" y="120" width="110" height="28" fill="#F2EFE7" stroke="#171717" stroke-width="1.5" />
+      <text x="175" y="138" fill="#171717" font-family="sans-serif" font-size="11" text-anchor="middle">本地宽带</text>
+      <path d="M 230 134 L 295 134" stroke="#171717" stroke-width="2" />
+      <rect x="295" y="120" width="125" height="28" fill="#EAE6DC" stroke="#171717" stroke-width="1.5" />
+      <text x="357" y="138" fill="#171717" font-family="sans-serif" font-size="11" text-anchor="middle">国内 BGP 入口</text>
+      <path d="M 420 134 L 510 134" stroke="#171717" stroke-width="2" />
+      <text x="465" y="126" fill="#171717" font-family="sans-serif" font-size="9" text-anchor="middle">机房优化转发</text>
+      <rect x="510" y="120" width="110" height="28" fill="#F2EFE7" stroke="#171717" stroke-width="1.5" />
+      <text x="565" y="138" fill="#171717" font-family="sans-serif" font-size="11" text-anchor="middle">海外落地机</text>
+      <path d="M 620 134 L 675 134" stroke="#171717" stroke-width="2" />
+      <rect x="675" y="120" width="65" height="28" fill="#171717" />
+      <text x="707" y="138" fill="#F2EFE7" font-family="monospace" font-size="10" text-anchor="middle">TARGET</text>
+
+      <!-- Row 3: IEPL / IPLC -->
+      <text x="20" y="204" fill="#C83B2D" font-family="monospace" font-size="11" font-weight="700">03 IEPL/IPLC</text>
+      <rect x="120" y="186" width="110" height="28" fill="#F2EFE7" stroke="#C83B2D" stroke-width="1.5" />
+      <text x="175" y="204" fill="#171717" font-family="sans-serif" font-size="11" text-anchor="middle">本地宽带</text>
+      <path d="M 230 200 L 295 200" stroke="#C83B2D" stroke-width="2.5" />
+      <rect x="295" y="186" width="125" height="28" fill="#F2EFE7" stroke="#C83B2D" stroke-width="1.5" />
+      <text x="357" y="204" fill="#C83B2D" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">国内 BGP 端</text>
+      <path d="M 420 200 L 510 200" stroke="#C83B2D" stroke-width="3" />
+      <text x="465" y="191" fill="#C83B2D" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">PRIVATE LINE</text>
+      <rect x="510" y="186" width="110" height="28" fill="#F2EFE7" stroke="#C83B2D" stroke-width="1.5" />
+      <text x="565" y="204" fill="#171717" font-family="sans-serif" font-size="11" text-anchor="middle">境外端 / 落地</text>
+      <path d="M 620 200 L 675 200" stroke="#C83B2D" stroke-width="2.5" />
+      <rect x="675" y="186" width="65" height="28" fill="#C83B2D" />
+      <text x="707" y="204" fill="#F2EFE7" font-family="monospace" font-size="10" text-anchor="middle">TARGET</text>
+    </svg>
+  )}
+
+  {type === 'protocol-stack' && (
+    <svg viewBox="0 0 760 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主流代理协议分层架构图">
+      <rect x="1" y="1" width="758" height="208" fill="#F8F6F0" stroke="#171717" stroke-width="1.2" />
+      <text x="20" y="26" fill="#77756E" font-family="monospace" font-size="11">PROTOCOL LAYER MATRIX — ENCRYPTION &amp; TRANSPORT</text>
+
+      <rect x="20" y="48" width="165" height="135" fill="#F2EFE7" stroke="#171717" />
+      <text x="32" y="72" fill="#C83B2D" font-family="monospace" font-size="11" font-weight="700">SS / SS2022</text>
+      <text x="32" y="96" fill="#171717" font-family="sans-serif" font-size="11">AEAD / BLAKE3</text>
+      <text x="32" y="118" fill="#77756E" font-family="sans-serif" font-size="10">极低开销 TCP/UDP</text>
+      <text x="32" y="164" fill="#171717" font-family="monospace" font-size="9">BEST: IEPL / RELAY</text>
+
+      <rect x="205" y="48" width="165" height="135" fill="#F2EFE7" stroke="#171717" />
+      <text x="217" y="72" fill="#171717" font-family="monospace" font-size="11" font-weight="700">TROJAN</text>
+      <text x="217" y="96" fill="#171717" font-family="sans-serif" font-size="11">标准 TLS 1.3 + 回落</text>
+      <text x="217" y="118" fill="#77756E" font-family="sans-serif" font-size="10">伪装 HTTPS 443</text>
+      <text x="217" y="164" fill="#171717" font-family="monospace" font-size="9">BEST: UNIVERSAL</text>
+
+      <rect x="390" y="48" width="165" height="135" fill="#F2EFE7" stroke="#171717" />
+      <text x="402" y="72" fill="#171717" font-family="monospace" font-size="11" font-weight="700">VLESS / REALITY</text>
+      <text x="402" y="96" fill="#171717" font-family="sans-serif" font-size="11">无冗余加密 + 借用指纹</text>
+      <text x="402" y="118" fill="#77756E" font-family="sans-serif" font-size="10">XTLS-Vision / WS</text>
+      <text x="402" y="164" fill="#171717" font-family="monospace" font-size="9">BEST: DIRECT / ANTI-DPI</text>
+
+      <rect x="575" y="48" width="165" height="135" fill="#171717" />
+      <text x="587" y="72" fill="#E36C36" font-family="monospace" font-size="11" font-weight="700">SING-BOX / QUIC</text>
+      <text x="587" y="96" fill="#F2EFE7" font-family="sans-serif" font-size="11">Hysteria2 / TUIC</text>
+      <text x="587" y="118" fill="#D4CDBF" font-family="sans-serif" font-size="10">统一内核 + UDP 弱网加速</text>
+      <text x="587" y="164" fill="#E36C36" font-family="monospace" font-size="9">BEST: NEXT-GEN CORE</text>
+    </svg>
+  )}
+
+  {(type === 'tun-vs-proxy' || type === 'dns-flow') && (
+    <svg viewBox="0 0 760 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="系统代理与TUN虚拟网卡接管范围对比图">
+      <rect x="1" y="1" width="758" height="208" fill="#F8F6F0" stroke="#171717" stroke-width="1.2" />
+      <text x="20" y="26" fill="#77756E" font-family="monospace" font-size="11">TRAFFIC INTERCEPTION — SYSTEM PROXY (L7) VS TUN INTERFACE (L3)</text>
+
+      <rect x="20" y="48" width="340" height="136" fill="#F2EFE7" stroke="#171717" />
+      <text x="36" y="72" fill="#171717" font-family="monospace" font-size="11" font-weight="700">A. SYSTEM PROXY (127.0.0.1:7897)</text>
+      <text x="36" y="102" fill="#171717" font-family="sans-serif" font-size="12">✓ Chrome / Edge / Safari 浏览器</text>
+      <text x="36" y="126" fill="#77756E" font-family="sans-serif" font-size="12">✗ 终端 Git / npm / curl（默认绕过）</text>
+      <text x="36" y="150" fill="#77756E" font-family="sans-serif" font-size="12">✗ 多数桌面游戏 / UDP 应用</text>
+
+      <rect x="396" y="48" width="344" height="136" fill="#EAE6DC" stroke="#C83B2D" stroke-width="1.6" />
+      <text x="412" y="72" fill="#C83B2D" font-family="monospace" font-size="11" font-weight="700">B. TUN VIRTUAL NIC + FAKE-IP DNS</text>
+      <text x="412" y="102" fill="#171717" font-family="sans-serif" font-size="12">✓ 全系统浏览器与桌面软件</text>
+      <text x="412" y="126" fill="#171717" font-family="sans-serif" font-size="12">✓ 终端命令行 / Docker / WSL2</text>
+      <text x="412" y="150" fill="#171717" font-family="sans-serif" font-size="12">✓ 完整 TCP + UDP 接管 &amp; 防 DNS 泄漏</text>
+    </svg>
+  )}
+
+  {caption && <figcaption class="tech-diagram-cap">{caption}</figcaption>}
+</figure>
+
+<style>
+  .tech-diagram {
+    margin: 2rem 0;
+  }
+
+  .tech-diagram svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .tech-diagram-cap {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--color-graphite);
+    margin-top: 0.55rem;
+    padding-top: 0.45rem;
+    border-top: var(--rule-thin);
+  }
+</style>

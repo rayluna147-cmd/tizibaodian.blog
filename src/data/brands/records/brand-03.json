@@ -1,0 +1,120 @@
+{
+  "brandId": "brand-03",
+  "brandName": "快狸",
+  "slug": "kuaili",
+  "aliases": ["KL", "快狸机场"],
+  "status": "published",
+  "slotIndex": 3,
+  "promoCode": "kl888",
+  "featuredPlanSummary": "基础月付 ¥15/月 50G 起步；灵狸 ¥35/月 250G 为中档性价比甜点",
+  "rankingReason": "排名第 3 的核心优势在于低门槛月付与中档大流量甜点非常精准：15 元/月 50G 适合新手零压力首月试错，22 元/月 100G 切中轻中度日常需求，而 35 元/月 250G（灵狸）折合原价仅 0.14 元/GB，在 30–40 元黄金价位段极具竞争力，配合优惠码 kl888 适合偏爱纯月付节奏的用户。",
+  "reviewSlug": "kuaili-review",
+  "description": "梯子宝典首批推荐排名第 3 位品牌。月付门槛低至 15 元/月 50G，阶梯命名清晰（基础/小狸/灵狸/夜狸/天狸），35 元 250G 灵狸档性价比突出，优惠码 kl888。",
+  "brandPosition": "排名第 3 · 低门槛灵活月付与 35 元甜点档代表",
+  "commercialPriority": 3,
+  "isSponsored": true,
+  "plans": [
+    {
+      "name": "基础套餐",
+      "monthlyPrice": 15,
+      "annualPrice": null,
+      "currency": "CNY",
+      "trafficGB": 50,
+      "trafficLabel": "50G / 月",
+      "trafficCycle": "monthly",
+      "deviceLimit": "以官网实时条款为准",
+      "speedCap": "以官网实时条款为准",
+      "rateMultiplier": "以官网节点列表为准",
+      "notes": "打折前原价 ¥15/月，低门槛月付试水"
+    },
+    {
+      "name": "小狸",
+      "monthlyPrice": 22,
+      "annualPrice": null,
+      "currency": "CNY",
+      "trafficGB": 100,
+      "trafficLabel": "100G / 月",
+      "trafficCycle": "monthly",
+      "deviceLimit": "以官网实时条款为准",
+      "speedCap": "以官网实时条款为准",
+      "rateMultiplier": "以官网节点列表为准",
+      "notes": "打折前原价 ¥22/月，常规个人轻中度主力"
+    },
+    {
+      "name": "灵狸",
+      "monthlyPrice": 35,
+      "annualPrice": null,
+      "currency": "CNY",
+      "trafficGB": 250,
+      "trafficLabel": "250G / 月",
+      "trafficCycle": "monthly",
+      "deviceLimit": "以官网实时条款为准",
+      "speedCap": "以官网实时条款为准",
+      "rateMultiplier": "以官网节点列表为准",
+      "recommended": true,
+      "notes": "打折前原价 ¥35/月 250G，单 GB 原价约 ¥0.14，全系列甜点档位"
+    },
+    {
+      "name": "夜狸",
+      "monthlyPrice": 95,
+      "annualPrice": null,
+      "currency": "CNY",
+      "trafficGB": 500,
+      "trafficLabel": "500G / 月",
+      "trafficCycle": "monthly",
+      "deviceLimit": "以官网实时条款为准",
+      "speedCap": "以官网实时条款为准",
+      "rateMultiplier": "以官网节点列表为准",
+      "notes": "打折前原价 ¥95/月，面向高频多设备或重度流媒体"
+    },
+    {
+      "name": "天狸",
+      "monthlyPrice": 180,
+      "annualPrice": null,
+      "currency": "CNY",
+      "trafficGB": 1024,
+      "trafficLabel": "1T / 月",
+      "trafficCycle": "monthly",
+      "deviceLimit": "以官网实时条款为准",
+      "speedCap": "以官网实时条款为准",
+      "rateMultiplier": "以官网节点列表为准",
+      "notes": "打折前原价 ¥180/月，重度大流量与小团队共享档"
+    }
+  ],
+  "monthlyPrice": 15,
+  "annualPrice": null,
+  "traffic": "50G ~ 1T / 月",
+  "trafficCycle": "月付为主",
+  "routes": ["标准订阅架构（具体线路明细以官网为准）"],
+  "protocols": ["主流通用客户端订阅支持"],
+  "nodeRegions": ["常见亚太及欧美地区（以订阅实时列表为准）"],
+  "platforms": ["Windows", "macOS", "iOS", "Android", "Linux"],
+  "ipTypes": ["以官网节点标注为准"],
+  "streamingSupport": ["以官网实时解锁说明为准"],
+  "aiCompatibility": ["以官网实时解锁说明为准"],
+  "performance": {
+    "peakLatencyMs": null,
+    "packetLossPct": null,
+    "speedSummary": "当前为运营方提供套餐与推广资料，尚未录入本站独立晚高峰测速日志",
+    "testStatus": "user_provided"
+  },
+  "affiliateUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "officialWebsite": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "sourceRecords": [
+    {
+      "sourceType": "user_provided",
+      "label": "首批合作套餐与优惠码资料",
+      "date": "2026-12-05",
+      "note": "核录快狸推广地址、优惠码 kl888 及 5 档月付套餐原价（15元~180元）。"
+    }
+  ],
+  "verificationStatus": "user_provided",
+  "completenessScore": 84,
+  "lastUpdated": "2026-12-05",
+  "updateHistory": [
+    {
+      "date": "2026-12-05",
+      "change": "完成快狸真实套餐、推广链接与优惠码 kl888 入库并发布，列为全站推荐排名第 3 位。"
+    }
+  ]
+}

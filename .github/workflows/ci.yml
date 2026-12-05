@@ -1,0 +1,37 @@
+name: CI & Quality Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Astro & TypeScript Check
+        run: npm run check
+
+      - name: Run Data & Content Audits
+        run: |
+          npm run audit:data
+          npm run audit:content
+
+      - name: Build Static Site + Pagefind Index
+        run: npm run build
+
+      - name: Run Build Output SEO Audit
+        run: npm run audit:build

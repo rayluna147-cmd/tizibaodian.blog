@@ -1,0 +1,31 @@
+---
+import { getEntry } from 'astro:content';
+import EditorialArticleLayout from '@layouts/EditorialArticleLayout.astro';
+
+export async function getStaticPaths() {
+  return [
+    { params: { slug: 'ss' }, props: { entryId: 'protocol-ss', crumb: 'Shadowsocks (SS)' } },
+    { params: { slug: 'ssr' }, props: { entryId: 'protocol-ssr', crumb: 'ShadowsocksR (SSR)' } },
+    { params: { slug: 'v2ray' }, props: { entryId: 'protocol-v2ray', crumb: 'V2Ray / Xray' } },
+    { params: { slug: 'trojan' }, props: { entryId: 'protocol-trojan', crumb: 'Trojan 协议' } },
+    { params: { slug: 'sing-box' }, props: { entryId: 'protocol-sing-box', crumb: 'sing-box 平台' } },
+  ];
+}
+
+const { entryId, crumb } = Astro.props;
+const entry = await getEntry('knowledge', entryId);
+if (!entry) throw new Error(`Missing protocol entry: ${entryId}`);
+const { Content, headings } = await entry.render();
+---
+
+<EditorialArticleLayout
+  {...entry.data}
+  headings={headings}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '协议词典', href: '/protocol/' },
+    { name: crumb, href: Astro.url.pathname },
+  ]}
+>
+  <Content />
+</EditorialArticleLayout>

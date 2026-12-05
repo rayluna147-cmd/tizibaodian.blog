@@ -1,0 +1,224 @@
+---
+import { CLIENTS_CATALOG, PLATFORM_LABELS, type PlatformKey } from '@data/clients/index';
+
+const platforms: { key: 'all' | PlatformKey; label: string }[] = [
+  { key: 'all', label: '全部平台' },
+  { key: 'windows', label: 'Windows' },
+  { key: 'mac', label: 'macOS' },
+  { key: 'ios', label: 'iOS / iPadOS' },
+  { key: 'android', label: 'Android' },
+  { key: 'linux', label: 'Linux' },
+];
+---
+
+<div class="client-switcher" data-client-switcher>
+  <div class="switcher-tabs" role="tablist" aria-label="按操作系统筛选客户端">
+    {platforms.map((p, i) => (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={i === 0 ? 'true' : 'false'}
+        class:list={['tab-btn', { 'is-active': i === 0 }]}
+        data-os-tab={p.key}
+      >
+        <span class="tab-num">{String(i).padStart(2, '0')}</span>
+        <span>{p.label}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="client-index-list">
+    {CLIENTS_CATALOG.map((c) => (
+      <a
+        href={c.href}
+        class="client-row"
+        data-client-os={c.platforms.join(',')}
+      >
+        <div class="client-row-code">{c.code}</div>
+        <div class="client-row-main">
+          <div class="client-row-head">
+            <h3 class="client-row-name">{c.name}</h3>
+            {c.alias && <span class="client-row-alias">{c.alias}</span>}
+            <span
+              class:list={[
+                'stamp',
+                c.maintenanceStatus.includes('停止') ? 'stamp--vermilion' : 'stamp--muted',
+              ]}
+            >
+              {c.maintenanceStatus}
+            </span>
+          </div>
+          <p class="client-row-desc">{c.summary}</p>
+        </div>
+        <div class="client-row-meta">
+          <div class="meta-label">CORE: {c.core}</div>
+          <div class="client-os-tags">
+            {c.platforms.map((os) => (
+              <span>{PLATFORM_LABELS[os]}</span>
+            ))}
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-client-switcher]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll('[data-os-tab]'));
+    const rows = Array.from(root.querySelectorAll('[data-client-os]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-os-tab') || 'all';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        rows.forEach((row) => {
+          const osList = (row.getAttribute('data-client-os') || '').split(',');
+          (row as HTMLElement).hidden = key !== 'all' && !osList.includes(key);
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .switcher-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-top: var(--rule-thick);
+    border-bottom: var(--rule-ink);
+    background: var(--color-paper-alt);
+  }
+
+  .tab-btn {
+    border: 0;
+    border-right: var(--rule-thin);
+    background: transparent;
+    padding: 0.8rem 1.15rem;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    color: var(--color-ink);
+  }
+
+  .tab-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-graphite);
+  }
+
+  .tab-btn:hover {
+    background: var(--color-paper-elevated);
+  }
+
+  .tab-btn.is-active {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .tab-btn.is-active .tab-num {
+    color: var(--color-accent-orange);
+  }
+
+  .client-index-list {
+    border-bottom: var(--rule-ink);
+  }
+
+  .client-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) 230px;
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.25rem 0.75rem;
+    border-bottom: var(--rule-thin);
+  }
+
+  .client-row:last-child {
+    border-bottom: 0;
+  }
+
+  .client-row:hover {
+    background: var(--color-paper-elevated);
+  }
+
+  .client-row:hover .client-row-name {
+    color: var(--color-vermilion);
+  }
+
+  .client-row-code {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-vermilion);
+    padding-top: 0.2rem;
+  }
+
+  .client-row-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .client-row-name {
+    font-size: 1.2rem;
+  }
+
+  .client-row-alias {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-graphite);
+  }
+
+  .client-row-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-graphite-dark);
+  }
+
+  .client-row-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .client-os-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    justify-content: flex-end;
+  }
+
+  .client-os-tags span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.12rem 0.4rem;
+    border: 1px solid var(--color-warm-gray);
+    color: var(--color-ink-soft);
+  }
+
+  @media (max-width: 820px) {
+    .client-row {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .client-row-meta {
+      align-items: flex-start;
+      text-align: left;
+    }
+    .client-os-tags {
+      justify-content: flex-start;
+    }
+  }
+</style>

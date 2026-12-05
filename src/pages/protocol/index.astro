@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { PROTOCOLS_CATALOG } from '@data/protocols/index';
+import { buildBreadcrumbSchema, buildCollectionSchema, getCanonicalUrl } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '协议词典', href: '/protocol/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    name: '代理协议词典：SS、SSR、V2Ray、Trojan 与 sing-box',
+    description: '系统收录现代主流与历史代理协议的原理、加密机制、传输伪装与客户端兼容百科。',
+    url: getCanonicalUrl('/protocol/'),
+    items: PROTOCOLS_CATALOG.map((p) => ({ name: p.fullName, url: p.href })),
+  }),
+];
+---
+
+<BaseLayout
+  title="代理协议词典：SS、SSR、V2Ray (VMess/VLESS)、Trojan 与 sing-box 百科 | 梯子宝典"
+  description="出版物词典式代理协议总索引：深入了解 Shadowsocks/SS2022、ShadowsocksR、V2Ray/REALITY、Trojan 与 sing-box 通用平台的技术演进与选型建议。"
+  schemas={schemas}
+>
+  <div class="container" style="padding-bottom:3rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">协议词典</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <div class="chapter-kicker">PROXY PROTOCOL LEXICON</div>
+        <h1 class="chapter-title" style="margin-bottom:0.5rem;">代理协议词典</h1>
+        <p style="max-width:62ch;color:var(--color-graphite-dark);margin:0;">
+          从极简 AEAD 加密到标准 TLS 伪装与现代 QUIC 统一内核，按词条查阅每种协议的工程定位。
+        </p>
+      </div>
+      <a href="/protocol/compare/" class="btn">查看协议横向对比表 →</a>
+    </header>
+
+    <div style="border-top:var(--rule-thick);">
+      {PROTOCOLS_CATALOG.map((p) => (
+        <a href={p.href} style="display:grid;grid-template-columns:220px 1fr 220px;gap:1.5rem;padding:1.5rem 0.5rem;border-bottom:var(--rule-ink);align-items:start;" class="proto-row">
+          <div>
+            <span class="meta-label" style="color:var(--color-vermilion);">{p.code}</span>
+            <h2 style="font-size:1.85rem;margin:0.15rem 0;">{p.name}</h2>
+            <div class="meta-label">{p.fullName}</div>
+          </div>
+          <div>
+            <p style="margin-bottom:0.5rem;">{p.summary}</p>
+            <p style="margin:0;font-size:0.86rem;color:var(--color-graphite-dark);"><strong>适用判语：</strong>{p.verdict}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem;">
+            <span class:list={['stamp', p.maintenance.includes('停止') ? 'stamp--vermilion' : 'stamp--muted']}>{p.maintenance}</span>
+            <span class="meta-label">{p.era}</span>
+            <span class="meta-label">传输：{p.transport}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .proto-row:hover {
+    background: var(--color-paper-elevated);
+  }
+  @media (max-width: 860px) {
+    .proto-row {
+      grid-template-columns: 1fr !important;
+      gap: 0.75rem !important;
+    }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '关于本站', href: '/about/' },
+  { name: '商业推广披露', href: '/about/affiliate-disclosure/' },
+];
+---
+
+<BaseLayout
+  title="商业推广与返利链接披露声明 | 梯子宝典 TIZI BAODIAN"
+  description="梯子宝典商业合作与联盟推广透明声明：所有推广链接标注 sponsored，商业合作不改变客观参数与缺点披露。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:4rem;max-width:860px;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <a href="/about/">关于本站</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">商业推广披露</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">AFFILIATE DISCLOSURE</div>
+      <h1 class="chapter-title">商业推广与返利披露</h1>
+    </header>
+
+    <div class="article-prose">
+      <p>
+        为维持 <strong>梯子宝典（tizibaodian.blog）</strong> 的域名、服务器维护与内容长期更新，本站部分已核实公开的机场品牌页面可能包含联盟推广链接（Affiliate Links）。当您通过此类链接完成注册或订阅时，本站可能会获得一定比例的推广佣金，但不会增加您的任何额外费用。
+      </p>
+      <h2>我们的商业合规底线</h2>
+      <ol>
+        <li><strong>统一技术标识</strong>：所有商业推广外链均在 HTML 中明确添加 <code>rel="noopener noreferrer sponsored nofollow"</code>，并在界面清晰提示推广属性。</li>
+        <li><strong>商业排序 ≠ 客观性能排名</strong>：商业优先展示位绝不伪装成“实测性能第一”。任何品牌的真实倍率、线路局限与风险提示都将如实保留。</li>
+        <li><strong>拒绝未经核实的虚假链接</strong>：所有推广地址必须来自准确的用户/官方提供记录，绝不编造或重定向至无关站点。</li>
+      </ol>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { IP_CATALOG } from '@data/routes/index';
+import { buildBreadcrumbSchema, buildCollectionSchema, getCanonicalUrl } from '@utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '线路图鉴', href: '/routes/' },
+  { name: 'IP 质量专题', href: '/ip/' },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionSchema({
+    name: '机场 IP 质量与类型说明：原生、家宽、住宅与静态 IP',
+    description: '区分机房广播 IP、原生 IP、家宽 IP、住宅 IP 与静态独享 IP，评估流媒体解锁与 AI 风控影响。',
+    url: getCanonicalUrl('/ip/'),
+    items: IP_CATALOG.map((i) => ({ name: i.name, url: i.href })),
+  }),
+];
+---
+
+<BaseLayout
+  title="机场 IP 质量与类型说明：原生 IP、家宽 IP、住宅 IP 与静态 IP 全解 | 梯子宝典"
+  description="彻底搞懂机场出口 IP 分类：原生 IP 与广播 IP 的差异、住宅与家宽 ASN 风控权重、以及流媒体与 ChatGPT/Claude 对 IP 洁净度的真实要求。"
+  schemas={schemas}
+>
+  <div class="container" style="padding-bottom:3rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <a href="/routes/">线路图鉴</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">IP 质量专题</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2rem;">
+      <div class="chapter-kicker">EXIT IP TAXONOMY &amp; RISK CONTROL</div>
+      <h1 class="chapter-title" style="margin-bottom:0.75rem;">机场 IP 质量与类型全解</h1>
+      <p style="max-width:66ch;color:var(--color-graphite-dark);margin:0;">
+        线路决定“快不快”，出口 IP 决定目标网站“信不信任你”。理解以下四类 IP 属性，避开流媒体误判与 AI 账号封禁。
+      </p>
+    </header>
+
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>编号</th>
+            <th>IP 类型</th>
+            <th>核心特征</th>
+            <th>成本档位</th>
+            <th>适用场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          {IP_CATALOG.map((ip) => (
+            <tr>
+              <td><code style="color:var(--color-vermilion);font-weight:700;">{ip.code}</code></td>
+              <td><a href={ip.href} style="font-family:var(--font-serif);font-weight:700;text-decoration:underline;">{ip.name} →</a></td>
+              <td>{ip.summary}</td>
+              <td>{ip.costTier}</td>
+              <td>{ip.bestFor}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

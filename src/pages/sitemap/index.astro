@@ -1,0 +1,164 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { ROUTES_CATALOG, IP_CATALOG } from '@data/routes/index';
+import { PROTOCOLS_CATALOG } from '@data/protocols/index';
+import { CLIENTS_CATALOG } from '@data/clients/index';
+import { getPublishedBrands } from '@data/brands/index';
+import { buildBreadcrumbSchema } from '@utils/seo';
+
+const publishedBrands = getPublishedBrands();
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '网站地图', href: '/sitemap/' },
+];
+---
+
+<BaseLayout
+  title="HTML 网站地图（全站目录总览） | 梯子宝典 TIZI BAODIAN"
+  description="梯子宝典全站页面与知识目录总览，涵盖机场推荐、品牌档案、线路图鉴、IP 质量、协议词典、客户端手册、操作系统教程、实验室与编辑体系。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-bottom:4rem;">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a><span class="breadcrumb-sep">/</span>
+      <span aria-current="page">网站地图</span>
+    </nav>
+
+    <header style="padding-bottom:1.5rem;border-bottom:var(--rule-thick);margin-bottom:2.25rem;">
+      <div class="chapter-kicker">HTML SITEMAP / COMPLETE DIRECTORY</div>
+      <h1 class="chapter-title" style="margin-bottom:0.5rem;">全站目录总览</h1>
+      <p style="margin:0;color:var(--color-graphite-dark);">
+        XML 站点地图：<a href="/sitemap-index.xml" style="color:var(--color-vermilion);text-decoration:underline;">/sitemap-index.xml</a> ·
+        RSS 订阅：<a href="/rss.xml" style="color:var(--color-vermilion);text-decoration:underline;">/rss.xml</a>
+      </p>
+    </header>
+
+    <div class="sitemap-grid">
+      <section>
+        <h2>01. 机场与梯子推荐</h2>
+        <ul>
+          <li><a href="/">梯子宝典首页</a></li>
+          <li><a href="/airport/recommend/">机场推荐总指南</a></li>
+          <li><a href="/ladder/recommend/">梯子推荐专题</a></li>
+          <li><a href="/airport/ranking/">动态机场排行榜</a></li>
+          <li><a href="/airport/compare/">多品牌横向对比工具</a></li>
+          <li><a href="/airport/value/">性价比机场与价格基准</a></li>
+          <li><a href="/airport/cheap/">便宜机场与低价避坑</a></li>
+          <li><a href="/airport/stable/">稳定与专线机场指南</a></li>
+          <li><a href="/airport/how-to-choose/">新手五步选购指南</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>02. 品牌档案与评测</h2>
+        <ul>
+          <li><a href="/brands/">品牌档案数据库</a></li>
+          {publishedBrands.map((b) => (
+            <li><a href={`/brands/${b.slug}/`}>{b.brandName}</a></li>
+          ))}
+          <li><a href="/reviews/">深度评测归档</a></li>
+          <li><a href="/reviews/benchmark-framework/">深度评测准入与基准说明</a></li>
+          <li><a href="/lab/">网络测量实验室</a></li>
+          <li><a href="/lab/speed-test/">机场测速科学指南</a></li>
+          <li><a href="/lab/latency/">节点真延迟解析</a></li>
+          <li><a href="/lab/packet-loss/">丢包率与 MTR 诊断</a></li>
+          <li><a href="/lab/methodology/">实验室评测方法论</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>03. 线路图鉴与 IP 质量</h2>
+        <ul>
+          <li><a href="/routes/">线路图鉴总览</a></li>
+          {ROUTES_CATALOG.map((r) => (
+            <li><a href={r.href}>{r.name}</a></li>
+          ))}
+          <li><a href="/ip/">IP 质量总览</a></li>
+          {IP_CATALOG.map((i) => (
+            <li><a href={i.href}>{i.name}</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>04. 协议词典与客户端手册</h2>
+        <ul>
+          <li><a href="/protocol/">协议词典总览</a></li>
+          <li><a href="/protocol/compare/">协议横向对比表</a></li>
+          {PROTOCOLS_CATALOG.map((p) => (
+            <li><a href={p.href}>{p.fullName}</a></li>
+          ))}
+          <li><a href="/clients/">客户端手册总览</a></li>
+          {CLIENTS_CATALOG.map((c) => (
+            <li><a href={c.href}>{c.name}</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>05. 操作系统与实用教程</h2>
+        <ul>
+          <li><a href="/platform/">操作系统教程总览</a></li>
+          <li><a href="/platform/windows/">Windows 专题</a></li>
+          <li><a href="/platform/mac/">macOS 专题</a></li>
+          <li><a href="/platform/android/">Android 专题</a></li>
+          <li><a href="/platform/ios/">iOS / iPadOS 专题</a></li>
+          <li><a href="/platform/linux/">Linux 专题</a></li>
+          <li><a href="/guides/">使用教程总览</a></li>
+          <li><a href="/guides/subscription-guide/">机场订阅链接使用指南</a></li>
+          <li><a href="/guides/traffic-and-multiplier/">机场流量与倍率计算</a></li>
+          <li><a href="/guides/ai-streaming/">AI 与流媒体专题</a></li>
+          <li><a href="/troubleshooting/">故障诊断手册</a></li>
+          <li><a href="/faq/">常见问答 FAQ</a></li>
+          <li><a href="/knowledge/">网络基础知识库</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>06. 编辑体系与全站工具</h2>
+        <ul>
+          <li><a href="/about/">关于梯子宝典</a></li>
+          <li><a href="/about/editorial-policy/">编辑原则</a></li>
+          <li><a href="/about/testing-methodology/">评测方法</a></li>
+          <li><a href="/about/affiliate-disclosure/">商业推广披露</a></li>
+          <li><a href="/about/contact/">联系与勘误</a></li>
+          <li><a href="/search/">全站搜索</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .sitemap-grid h2 {
+    font-size: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: var(--rule-thick);
+    margin-bottom: 0.85rem;
+  }
+
+  .sitemap-grid ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .sitemap-grid a {
+    font-size: 0.9rem;
+    color: var(--color-ink-soft);
+  }
+
+  .sitemap-grid a:hover {
+    color: var(--color-vermilion);
+    text-decoration: underline;
+  }
+</style>

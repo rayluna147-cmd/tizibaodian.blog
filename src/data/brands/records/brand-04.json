@@ -1,0 +1,120 @@
+{
+  "brandId": "brand-04",
+  "brandName": "速界",
+  "slug": "sujie",
+  "aliases": ["SpeedWorld", "速界机场"],
+  "status": "published",
+  "slotIndex": 4,
+  "promoCode": "sujie888",
+  "featuredPlanSummary": "基础版 ¥15/月 50G 起步；极速版 ¥25/月 130G、超速版 ¥50/月 260G 均衡递进",
+  "rankingReason": "排名第 4 的逻辑在于定价节奏工整、中高档位衔接平滑：15 元 50G 低门槛起步，25 元即给 130G（比常规 25 元 100G 多出 30% 冗余），50 元 260G、99 元 550G 几乎严格按等比扩容，配合优惠码 sujie888，适合不喜欢研究复杂年付规则、按月平滑升级的稳健用户。",
+  "reviewSlug": "sujie-review",
+  "description": "梯子宝典首批推荐排名第 4 位品牌。月付 15 元 50G 起步，极速版 25 元 130G 至跃迁版 200 元 1T 阶梯工整，优惠码 sujie888。",
+  "brandPosition": "排名第 4 · 阶梯工整的月付均衡型机场",
+  "commercialPriority": 4,
+  "isSponsored": true,
+  "plans": [
+    {
+      "name": "基础套餐",
+      "monthlyPrice": 15,
+      "annualPrice": null,
+      "currency": "CNY",
+      "trafficGB": 50,
+      "trafficLabel": "50G / 月",
+      "trafficCycle": "monthly",
+      "deviceLimit": "以官网实时条款为准",
+      "speedCap": "以官网实时条款为准",
+      "rateMultiplier": "以官网节点列表为准",
+      "notes": "打折前原价 ¥15/月，轻度办公与检索入门"
+    },
+    {
+      "name": "极速版",
+      "monthlyPrice": 25,
+      "annualPrice": null,
+      "currency": "CNY",
+      "trafficGB": 130,
+      "trafficLabel": "130G / 月",
+      "trafficCycle": "monthly",
+      "deviceLimit": "以官网实时条款为准",
+      "speedCap": "以官网实时条款为准",
+      "rateMultiplier": "以官网节点列表为准",
+      "recommended": true,
+      "notes": "打折前原价 ¥25/月 130G，比同价位常规 100G 套餐多出 30G 冗余"
+    },
+    {
+      "name": "超速版",
+      "monthlyPrice": 50,
+      "annualPrice": null,
+      "currency": "CNY",
+      "trafficGB": 260,
+      "trafficLabel": "260G / 月",
+      "trafficCycle": "monthly",
+      "deviceLimit": "以官网实时条款为准",
+      "speedCap": "以官网实时条款为准",
+      "rateMultiplier": "以官网节点列表为准",
+      "notes": "打折前原价 ¥50/月，适合稳定影音与高频跨区工作"
+    },
+    {
+      "name": "光速版",
+      "monthlyPrice": 99,
+      "annualPrice": null,
+      "currency": "CNY",
+      "trafficGB": 550,
+      "trafficLabel": "550G / 月",
+      "trafficCycle": "monthly",
+      "deviceLimit": "以官网实时条款为准",
+      "speedCap": "以官网实时条款为准",
+      "rateMultiplier": "以官网节点列表为准",
+      "notes": "打折前原价 ¥99/月，单 GB 原价约 ¥0.18，适合重度大流量用户"
+    },
+    {
+      "name": "跃迁版",
+      "monthlyPrice": 200,
+      "annualPrice": null,
+      "currency": "CNY",
+      "trafficGB": 1024,
+      "trafficLabel": "1T / 月",
+      "trafficCycle": "monthly",
+      "deviceLimit": "以官网实时条款为准",
+      "speedCap": "以官网实时条款为准",
+      "rateMultiplier": "以官网节点列表为准",
+      "notes": "打折前原价 ¥200/月，1T 顶配月付档"
+    }
+  ],
+  "monthlyPrice": 15,
+  "annualPrice": null,
+  "traffic": "50G ~ 1T / 月",
+  "trafficCycle": "月付为主",
+  "routes": ["标准订阅架构（具体线路明细以官网为准）"],
+  "protocols": ["主流通用客户端订阅支持"],
+  "nodeRegions": ["常见亚太及欧美地区（以订阅实时列表为准）"],
+  "platforms": ["Windows", "macOS", "iOS", "Android", "Linux"],
+  "ipTypes": ["以官网节点标注为准"],
+  "streamingSupport": ["以官网实时解锁说明为准"],
+  "aiCompatibility": ["以官网实时解锁说明为准"],
+  "performance": {
+    "peakLatencyMs": null,
+    "packetLossPct": null,
+    "speedSummary": "当前为运营方提供套餐与推广资料，尚未录入本站独立晚高峰测速日志",
+    "testStatus": "user_provided"
+  },
+  "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "officialWebsite": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "sourceRecords": [
+    {
+      "sourceType": "user_provided",
+      "label": "首批合作套餐与优惠码资料",
+      "date": "2026-12-05",
+      "note": "核录速界推广地址、优惠码 sujie888 及 5 档月付套餐原价（15元~200元）。"
+    }
+  ],
+  "verificationStatus": "user_provided",
+  "completenessScore": 84,
+  "lastUpdated": "2026-12-05",
+  "updateHistory": [
+    {
+      "date": "2026-12-05",
+      "change": "完成速界真实套餐、推广链接与优惠码 sujie888 入库并发布，列为全站推荐排名第 4 位。"
+    }
+  ]
+}

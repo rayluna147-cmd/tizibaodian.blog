@@ -1,0 +1,481 @@
+/* ==========================================================================
+   梯子宝典 TIZI BAODIAN — Global Base & Swiss Editorial Layout System
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.75;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Subtle printed paper grain via CSS radial dots (zero external assets) */
+  background-image: radial-gradient(rgba(23, 23, 23, 0.032) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--color-ink);
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0 0 1.25em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-editorial),
+              border-color var(--dur-fast) var(--ease-editorial),
+              background-color var(--dur-fast) var(--ease-editorial);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 2px;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+}
+
+/* Skip Link for Accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.75rem 1.25rem;
+  z-index: 200;
+  font-size: var(--text-sm);
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Container & Swiss Grid */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  border-top: var(--rule-ink);
+  position: relative;
+}
+
+.section--paper-alt {
+  background-color: var(--color-paper-alt);
+}
+
+.section--dark {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.section--dark h1,
+.section--dark h2,
+.section--dark h3,
+.section--dark h4 {
+  color: var(--color-paper);
+}
+
+/* Editorial Section Header with Oversized Chapter Numeral */
+.chapter-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem 2.5rem;
+  align-items: end;
+  padding-bottom: 1.75rem;
+  margin-bottom: 2.5rem;
+  border-bottom: var(--rule-thin);
+}
+
+@media (max-width: 860px) {
+  .chapter-head {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.chapter-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-numeral);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--color-vermilion);
+  letter-spacing: -0.04em;
+}
+
+.chapter-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-graphite);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.chapter-title {
+  font-size: var(--text-3xl);
+  line-height: 1.15;
+}
+
+.chapter-desc {
+  color: var(--color-graphite-dark);
+  font-size: var(--text-sm);
+  max-width: 44ch;
+  margin: 0.5rem 0 0;
+}
+
+.chapter-action {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  border-bottom: 1px solid var(--color-ink);
+  padding-bottom: 0.2rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.chapter-action:hover {
+  color: var(--color-vermilion);
+  border-color: var(--color-vermilion);
+}
+
+/* Editorial Metadata & Badges (No rounded pills) */
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-graphite);
+}
+
+.stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+
+.stamp--vermilion {
+  border-color: var(--color-vermilion);
+  color: var(--color-vermilion);
+}
+
+.stamp--filled {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.stamp--muted {
+  border-color: var(--color-warm-gray);
+  color: var(--color-graphite);
+}
+
+/* Buttons — Crisp Printed Actions */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  cursor: pointer;
+  border-radius: var(--radius-none);
+  transition: transform var(--dur-fast) var(--ease-editorial),
+              background-color var(--dur-fast) var(--ease-editorial),
+              color var(--dur-fast) var(--ease-editorial);
+}
+
+.btn:hover {
+  background: var(--color-vermilion);
+  border-color: var(--color-vermilion);
+  transform: translateY(-1px);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.btn--outline:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+.btn--sm {
+  padding: 0.45rem 0.9rem;
+  font-size: var(--text-xs);
+}
+
+/* ==========================================================================
+   Stepped Reveal & Editorial Motion System (with prefers-reduced-motion)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-slow) var(--ease-editorial),
+              transform var(--dur-slow) var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mask-reveal {
+  overflow: hidden;
+  display: block;
+}
+
+.mask-reveal > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform var(--dur-slow) var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.mask-reveal.is-visible > span {
+  transform: translateY(0);
+}
+
+/* SVG Path Drawing Animation */
+.svg-draw path,
+.svg-draw line,
+.svg-draw polyline {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 1.2s var(--ease-editorial);
+}
+
+.svg-draw.is-visible path,
+.svg-draw.is-visible line,
+.svg-draw.is-visible polyline {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .mask-reveal > span,
+  .svg-draw path,
+  .svg-draw line,
+  .svg-draw polyline {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+}
+
+/* Reading Progress Bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--color-vermilion);
+  z-index: var(--z-progress);
+  transition: width 80ms linear;
+}
+
+/* Breadcrumbs */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-graphite);
+  padding-block: 1rem;
+  border-bottom: var(--rule-thin);
+  margin-bottom: 2rem;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-vermilion);
+}
+
+.breadcrumb-sep {
+  color: var(--color-warm-gray);
+}
+
+/* Data Tables — Field Guide Specification Style */
+.spec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-block: 1.75rem;
+  border-top: var(--rule-thick);
+  border-bottom: var(--rule-ink);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.spec-table th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.85rem 1rem;
+  border-bottom: var(--rule-ink);
+  background: var(--color-paper-alt);
+  white-space: nowrap;
+}
+
+.spec-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: var(--rule-thin);
+  vertical-align: top;
+}
+
+.spec-table tbody tr:hover {
+  background: var(--color-paper-elevated);
+}
+
+/* Back to Top */
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
+  z-index: var(--z-sticky);
+}
+
+.back-to-top.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  background: var(--color-vermilion);
+  border-color: var(--color-vermilion);
+  color: var(--color-paper);
+}
+
+/* Editorial Callout / Marginalia */
+.callout {
+  border-left: 3px solid var(--color-vermilion);
+  background: var(--color-paper-alt);
+  padding: 1.25rem 1.5rem;
+  margin-block: 1.75rem;
+}
+
+.callout--neutral {
+  border-left-color: var(--color-ink);
+}
+
+.callout-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-vermilion);
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.callout--neutral .callout-title {
+  color: var(--color-ink);
+}
+
+/* Utility */
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
