@@ -77,7 +77,7 @@ export async function GET(context: APIContext) {
       title: entry.data.title,
       description: entry.data.description,
       pubDate: new Date(entry.data.updatedAt),
-      link: ROUTE_MAP[entry.slug] ?? '/',
+      link: ROUTE_MAP[entry.slug] ?? `/guides/${entry.slug}/`,
     })),
     customData: `<language>${SITE.lang}</language>`,
   });

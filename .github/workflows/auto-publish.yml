@@ -1,0 +1,99 @@
+name: Auto Publish 2 Articles (3x Weekly + IndexNow)
+
+on:
+  schedule:
+    # 与截图错开：每周一、周三 北京时间 15:00 (UTC 07:00) 发布客户端/AI长尾 2 篇
+    # 每周六 北京时间 16:30 (UTC 08:30) 发布避坑/排障/省钱长尾 2 篇
+    # 即使电脑息屏、休眠或完全关机也能 100% 在 GitHub 云端准时发布！
+    - cron: '0 7 * * 1,3'
+    - cron: '30 8 * * 6'
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Article track (auto / client_ai / pitfall / any)'
+        required: false
+        default: 'auto'
+      count:
+        description: 'Number of articles to publish'
+        required: false
+        default: '2'
+
+permissions:
+  contents: write
+
+jobs:
+  auto-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+
+      - name: Deduplication guard (skip if already auto-published today)
+        id: dedup
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          LAST_AUTO=$(git log -n 5 --grep="auto-publish:" --date=short --format="%ad" | head -n 1 || true)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$LAST_AUTO" = "$TODAY" ]; then
+            echo "Already auto-published today ($TODAY). Skipping to avoid duplicates."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js 22
+        if: steps.dedup.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.dedup.outputs.skip != 'true'
+        run: npm ci
+
+      - name: Publish 2 new articles matching weekly schedule
+        if: steps.dedup.outputs.skip != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          TRACK="${{ github.event.inputs.track || 'auto' }}"
+          COUNT="${{ github.event.inputs.count || '2' }}"
+          if [ "$TRACK" = "auto" ]; then
+            DOW=$(date -u +%u)
+            if [ "$DOW" = "6" ]; then
+              TRACK="pitfall"
+            else
+              TRACK="client_ai"
+            fi
+          fi
+          echo "Running batch publisher: track=$TRACK count=$COUNT"
+          node scripts/auto-publish/publish-batch.mjs --track="$TRACK" --count="$COUNT"
+
+      - name: Run full check, build, Pagefind, and SEO/Link audit
+        if: steps.dedup.outputs.skip != 'true'
+        run: npm run audit:all
+
+      - name: Commit and push to main (triggers Cloudflare Pages auto-deploy)
+        if: steps.dedup.outputs.skip != 'true'
+        run: |
+          git config user.name "tizibaodian-bot"
+          git config user.email "bot@tizibaodian.blog"
+          git add src/content/guides scripts/auto-publish/topics-pool.json
+          if git diff --cached --quiet; then
+            echo "No new articles to commit."
+            exit 0
+          fi
+          TODAY=$(date -u +%Y-%m-%d)
+          git commit -m "auto-publish: publish 2 scheduled SEO articles ($TODAY)"
+          git push origin main
+
+      - name: Submit newly published URLs to Bing IndexNow
+        if: steps.dedup.outputs.skip != 'true'
+        run: |
+          if [ -s .auto-published-urls.txt ]; then
+            URLS=$(tr '\n' ' ' < .auto-published-urls.txt)
+            echo "Submitting to IndexNow: $URLS"
+            node scripts/indexnow/submit.mjs $URLS || echo "IndexNow returned non-200 (check if custom domain is live yet)."
+          fi

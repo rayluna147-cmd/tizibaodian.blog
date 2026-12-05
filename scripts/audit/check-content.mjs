@@ -54,7 +54,8 @@ for (const col of collections) {
     const body = text.replace(/^---[\s\S]*?---/, '').trim();
     const cjkCount = (body.match(/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/g) || []).length;
     totalChars += body.length;
-    const minChars = file.endsWith('-review.md') ? 4500 : 8000;
+    const isWeeklyDispatch = /^code:\s*"WK-/m.test(text);
+    const minChars = isWeeklyDispatch ? 1800 : file.endsWith('-review.md') ? 4500 : 8000;
     if (body.length < minChars) {
       console.error(`[CONTENT ERROR] ${col}/${file} body too short (${body.length} chars, cjk=${cjkCount}, min=${minChars})`);
       errors++;

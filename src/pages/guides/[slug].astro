@@ -1,18 +1,22 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import EditorialArticleLayout from '@layouts/EditorialArticleLayout.astro';
 
 export async function getStaticPaths() {
-  return [
-    { params: { slug: 'subscription-guide' }, props: { entryId: 'subscription-guide', crumb: '机场订阅使用指南' } },
-    { params: { slug: 'traffic-and-multiplier' }, props: { entryId: 'traffic-and-multiplier', crumb: '流量与倍率详解' } },
-    { params: { slug: 'ai-streaming' }, props: { entryId: 'ai-streaming', crumb: 'AI 与流媒体专题' } },
-  ];
+  const allGuides = await getCollection('guides');
+  const standalone = allGuides.filter(
+    (entry) =>
+      !entry.slug.startsWith('client-') &&
+      !entry.slug.startsWith('platform-') &&
+      entry.slug !== 'troubleshooting-playbook'
+  );
+  return standalone.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
 }
 
-const { entryId, crumb } = Astro.props;
-const entry = await getEntry('guides', entryId);
-if (!entry) throw new Error(`Missing guide entry: ${entryId}`);
+const { entry } = Astro.props;
 const { Content, headings } = await entry.render();
 ---
 
@@ -22,7 +26,7 @@ const { Content, headings } = await entry.render();
   breadcrumbs={[
     { name: '首页', href: '/' },
     { name: '使用教程', href: '/guides/' },
-    { name: crumb, href: Astro.url.pathname },
+    { name: entry.data.title, href: Astro.url.pathname },
   ]}
 >
   <Content />
