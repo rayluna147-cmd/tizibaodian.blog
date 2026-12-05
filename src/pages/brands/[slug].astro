@@ -47,7 +47,7 @@ const breadcrumbs = [
         <span class="stamp stamp--vermilion">{brand.brandId.toUpperCase()}</span>
         <span class="stamp">{STATUS_LABELS[brand.status]}</span>
         <span class="stamp stamp--muted">{VERIFICATION_LABELS[brand.verificationStatus]}</span>
-        {brand.isSponsored && <span class="stamp stamp--vermilion">含推广链接 (sponsored)</span>}
+        {brand.isSponsored && <span class="stamp stamp--vermilion">含推广链接</span>}
       </div>
 
       <h1 class="chapter-title" style="margin-bottom:0.75rem;">{brand.brandName} — 品牌档案与套餐价格表</h1>
@@ -66,7 +66,7 @@ const breadcrumbs = [
             rel="noopener noreferrer sponsored nofollow"
             class="btn"
           >
-            前往 {brand.brandName} 官网注册 (sponsored) ↗
+            前往 {brand.brandName} 官网注册 ↗
           </a>
         )}
         {brand.promoCode && (

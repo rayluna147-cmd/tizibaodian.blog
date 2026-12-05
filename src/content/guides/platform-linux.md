@@ -230,18 +230,18 @@ echo "$(date '+%F %T') Mihomo 订阅校验通过并已重载"
 Linux 用户的流量消耗两极分化非常严重：有的只拿来拉代码、查文档、跑 CI 脚本，一个月连 30GB 都用不完；有的在实验室同步 Hugging Face 模型、拉取几十个 CUDA 基础镜像，一个下午就能干掉 100GB。结合梯子宝典实录核验的 6 家核心品牌（按排名顺序），你可以直接按机器用途对号入座：
 
 - **轻度开发机 / 个人桌面查文档 / VPS 防失联备用（月用 50G–60G）**：
-  - 首选 **#1 [光年梯](/brands/guangnianti/)**（[官网直达（含推广标识）](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · 优惠码 `GNT80`）：**限时年付小包 ¥89/年（每月 50G，首推）** 折合月均约 7.4 元，挂在日常 Ubuntu 桌面机或个人开发机上拉代码、跑 AI API 几乎感受不到成本；如果某个月需要多拉镜像，常规月付基础套餐 ¥18/月直接给 120G（详见[光年梯深度测评](/reviews/guangnianti-review/)）。
-  - 并列优选 **#2 [极连云](/brands/jilianyun/)**（[官网直达（含推广标识）](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · 优惠码 `JLY888`）：同样提供**限时年付套餐 ¥96/年（每月 60G，首推）**；如果你只在偶尔部署新环境或调试项目时才开一下服务器代理，它家独家的**不限时套餐 ¥399/600G（用完为止）** 买来放着按需消耗，完全不用担心闲置月份流量作废（详见[极连云深度测评](/reviews/jilianyun-review/)）。
+  - 首选 **#1 [光年梯](/brands/guangnianti/)**（[官网直达](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · 优惠码 `GNT80`）：**限时年付小包 ¥89/年（每月 50G，首推）** 折合月均约 7.4 元，挂在日常 Ubuntu 桌面机或个人开发机上拉代码、跑 AI API 几乎感受不到成本；如果某个月需要多拉镜像，常规月付基础套餐 ¥18/月直接给 120G（详见[光年梯深度测评](/reviews/guangnianti-review/)）。
+  - 并列优选 **#2 [极连云](/brands/jilianyun/)**（[官网直达](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · 优惠码 `JLY888`）：同样提供**限时年付套餐 ¥96/年（每月 60G，首推）**；如果你只在偶尔部署新环境或调试项目时才开一下服务器代理，它家独家的**不限时套餐 ¥399/600G（用完为止）** 买来放着按需消耗，完全不用担心闲置月份流量作废（详见[极连云深度测评](/reviews/jilianyun-review/)）。
 - **日常全栈开发工作站 / 高频 Docker 构建与 GitHub 同步（月用 120G–260G）**：
   - **#1 [光年梯](/brands/guangnianti/)**（优惠码 `GNT80`）：晋级版 ¥34/月 220G；
   - **#2 [极连云](/brands/jilianyun/)**（优惠码 `JLY888`）：基础套餐 ¥18/月 100G、进阶套餐 ¥32/月 200G；
-  - **#3 [快狸](/brands/kuaili/)**（[官网直达（含推广标识）](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · 优惠码 `kl888`）：支持 ¥15/月 50G 先测试自家机房/宽带相性，主力直接上 **灵狸 ¥35/月 250G**（原价约 0.14 元/GB），在 30–40 元档里纯月付非常能打（详见[快狸深度测评](/reviews/kuaili-review/)）；
-  - **#4 [速界](/brands/sujie/)**（[官网直达（含推广标识）](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · 优惠码 `sujie888`）：¥15/月 50G 起步，极速版 ¥25/月 130G、超速版 ¥50/月 260G，比常规 25 元 100G 档多出 30% 缓冲空间，很适合按月灵活加减配（详见[速界深度测评](/reviews/sujie-review/)）；
-  - **#5 [边缘节点](/brands/bianyuan/)**（[官网直达（含推广标识）](https://wep.edgenovaaff.com/#/?code=4wmwcLDL) · 优惠码 `xk808`）：基础套餐 ¥25/月 100G 起步（更高档位以官网为准），适合预算略宽松、配合优惠码体验中端定位的开发者（详见[边缘节点深度测评](/reviews/bianyuan-review/)）。
+  - **#3 [快狸](/brands/kuaili/)**（[官网直达](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · 优惠码 `kl888`）：支持 ¥15/月 50G 先测试自家机房/宽带相性，主力直接上 **灵狸 ¥35/月 250G**（原价约 0.14 元/GB），在 30–40 元档里纯月付非常能打（详见[快狸深度测评](/reviews/kuaili-review/)）；
+  - **#4 [速界](/brands/sujie/)**（[官网直达](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · 优惠码 `sujie888`）：¥15/月 50G 起步，极速版 ¥25/月 130G、超速版 ¥50/月 260G，比常规 25 元 100G 档多出 30% 缓冲空间，很适合按月灵活加减配（详见[速界深度测评](/reviews/sujie-review/)）；
+  - **#5 [边缘节点](/brands/bianyuan/)**（[官网直达](https://wep.edgenovaaff.com/#/?code=4wmwcLDL) · 优惠码 `xk808`）：基础套餐 ¥25/月 100G 起步（更高档位以官网为准），适合预算略宽松、配合优惠码体验中端定位的开发者（详见[边缘节点深度测评](/reviews/bianyuan-review/)）。
 - **AI 实验室拉取大模型权重 / 多容器大流量构建（月用 450G–1.2T）**：
   - **#2 [极连云](/brands/jilianyun/)**（优惠码 `JLY888`）：旗舰套餐 ¥60/月 500G、尊享套餐 ¥122/月 1T；
   - **#1 [光年梯](/brands/guangnianti/)**（优惠码 `GNT80`）：专业版 ¥68/月 450G、至尊版 ¥130/月（具体流量以官网实时页为准）；
-  - **#6 [可信云](/brands/kexinyun/)**（[官网直达（含推广标识）](https://everett7623.kosingaff.com//#/?code=4PQnpXx6) · 优惠码 `kxy80`）：纯月付大流量线性阶梯非常扎实——¥15/月 60G、¥25/月 150G、¥50/月 300G、¥100/月 600G，最高到 **旗舰版 ¥200/月 1.2T**（6 家中月付上限最高），非常适合需要大流量拖模型权重或给多台构建机做第二热备源的团队与个人（详见[可信云深度测评](/reviews/kexinyun-review/)）。
+  - **#6 [可信云](/brands/kexinyun/)**（[官网直达](https://everett7623.kosingaff.com//#/?code=4PQnpXx6) · 优惠码 `kxy80`）：纯月付大流量线性阶梯非常扎实——¥15/月 60G、¥25/月 150G、¥50/月 300G、¥100/月 600G，最高到 **旗舰版 ¥200/月 1.2T**（6 家中月付上限最高），非常适合需要大流量拖模型权重或给多台构建机做第二热备源的团队与个人（详见[可信云深度测评](/reviews/kexinyun-review/)）。
 
 ---
 

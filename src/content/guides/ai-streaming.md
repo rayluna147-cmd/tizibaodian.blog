@@ -162,20 +162,20 @@ proxies:
 AI 工具和 4K 流媒体对流量的胃口完全在两个极端——**纯 AI 文本办公极其省流量（重度写代码一个月也就 15–30G），而 4K 流媒体极其吃流量（每天两小时轻松 400G+）**。结合梯子宝典目前实录核验的 6 家核心品牌（按排名先后），你可以精准按场景配单，绝不花冤枉钱：
 
 ### 1. 纯 AI 办公 / 写代码 / 查论文（核心诉求：低成本常驻 + 稳定非港节点 + 热备）
-- **#1 [光年梯](/brands/guangnianti/)**（[官网直达（含推广标识）](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · 优惠码 `GNT80`）：强烈推荐先看它的**限时年付小包 ¥89/年（每月 50G，首推）**，折合月均仅约 7.4 元，叠加 `GNT80` 后用来给 ChatGPT、Claude、Gemini、Cursor 做全年常驻线路，或者作为你独享静态住宅 IP 的前置中转跳板，成本几乎可以忽略不计；如果偶尔也要刷视频，常规月付基础套餐 ¥18/月直接给 120G（详见[光年梯深度测评](/reviews/guangnianti-review/)）。
-- **#2 [极连云](/brands/jilianyun/)**（[官网直达（含推广标识）](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · 优惠码 `JLY888`）：同样有高性价比的**限时年付套餐 ¥96/年（每月 60G，首推）**；如果你平时只拿它给 AI 工具或静态落地做前置中转、每月消耗只有十几个 G，它家独家的**不限时套餐 ¥399/600G（用完为止）** 买一次能用上好几年，极其省心（详见[极连云深度测评](/reviews/jilianyun-review/)）。
+- **#1 [光年梯](/brands/guangnianti/)**（[官网直达](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · 优惠码 `GNT80`）：强烈推荐先看它的**限时年付小包 ¥89/年（每月 50G，首推）**，折合月均仅约 7.4 元，叠加 `GNT80` 后用来给 ChatGPT、Claude、Gemini、Cursor 做全年常驻线路，或者作为你独享静态住宅 IP 的前置中转跳板，成本几乎可以忽略不计；如果偶尔也要刷视频，常规月付基础套餐 ¥18/月直接给 120G（详见[光年梯深度测评](/reviews/guangnianti-review/)）。
+- **#2 [极连云](/brands/jilianyun/)**（[官网直达](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · 优惠码 `JLY888`）：同样有高性价比的**限时年付套餐 ¥96/年（每月 60G，首推）**；如果你平时只拿它给 AI 工具或静态落地做前置中转、每月消耗只有十几个 G，它家独家的**不限时套餐 ¥399/600G（用完为止）** 买一次能用上好几年，极其省心（详见[极连云深度测评](/reviews/jilianyun-review/)）。
 
 ### 2. AI 办公 + 日常 1080P 流媒体追剧主力（月用 100G–260G）
 - **#1 [光年梯](/brands/guangnianti/)**（优惠码 `GNT80`）：基础套餐 ¥18/月 120G、晋级版 ¥34/月 220G；
 - **#2 [极连云](/brands/jilianyun/)**（优惠码 `JLY888`）：基础套餐 ¥18/月 100G、进阶套餐 ¥32/月 200G；
-- **#3 [快狸](/brands/kuaili/)**（[官网直达（含推广标识）](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · 优惠码 `kl888`）：偏好纯月付试水的用户，先花 ¥15/月 50G 测试自家宽带下目标地区解锁与 AI 洁净度，确认顺手后直接上中档主力 **灵狸 ¥35/月 250G**（原价单价约 0.14 元/GB，详见[快狸深度测评](/reviews/kuaili-review/)）；
-- **#4 [速界](/brands/sujie/)**（[官网直达（含推广标识）](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · 优惠码 `sujie888`）：¥15/月 50G 起步，极速版 ¥25/月 130G、超速版 ¥50/月 260G，阶梯工整且冗余多 30%，适合追剧与办公兼顾的月付节奏（详见[速界深度测评](/reviews/sujie-review/)）；
-- **#5 [边缘节点](/brands/bianyuan/)**（[官网直达（含推广标识）](https://wep.edgenovaaff.com/#/?code=4wmwcLDL) · 优惠码 `xk808`）：基础套餐 ¥25/月 100G 起步（更高档位以官网为准），适合预算略宽松、配合优惠码体验中端定位的用户（详见[边缘节点深度测评](/reviews/bianyuan-review/)）。
+- **#3 [快狸](/brands/kuaili/)**（[官网直达](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · 优惠码 `kl888`）：偏好纯月付试水的用户，先花 ¥15/月 50G 测试自家宽带下目标地区解锁与 AI 洁净度，确认顺手后直接上中档主力 **灵狸 ¥35/月 250G**（原价单价约 0.14 元/GB，详见[快狸深度测评](/reviews/kuaili-review/)）；
+- **#4 [速界](/brands/sujie/)**（[官网直达](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · 优惠码 `sujie888`）：¥15/月 50G 起步，极速版 ¥25/月 130G、超速版 ¥50/月 260G，阶梯工整且冗余多 30%，适合追剧与办公兼顾的月付节奏（详见[速界深度测评](/reviews/sujie-review/)）；
+- **#5 [边缘节点](/brands/bianyuan/)**（[官网直达](https://wep.edgenovaaff.com/#/?code=4wmwcLDL) · 优惠码 `xk808`）：基础套餐 ¥25/月 100G 起步（更高档位以官网为准），适合预算略宽松、配合优惠码体验中端定位的用户（详见[边缘节点深度测评](/reviews/bianyuan-review/)）。
 
 ### 3. 客厅大屏 / 4K HDR Netflix & Disney+ & YouTube 重度影音党（月用 450G–1.2T）
 - **#2 [极连云](/brands/jilianyun/)**（优惠码 `JLY888`）：旗舰套餐 ¥60/月 500G、尊享套餐 ¥122/月 1T，大流量月付单价极香；
 - **#1 [光年梯](/brands/guangnianti/)**（优惠码 `GNT80`）：专业版 ¥68/月 450G、至尊版 ¥130/月（具体流量以官网实时页为准）；
-- **#6 [可信云](/brands/kexinyun/)**（[官网直达（含推广标识）](https://everett7623.kosingaff.com//#/?code=4PQnpXx6) · 优惠码 `kxy80`）：纯月付阶梯从 ¥15/月 60G、¥25/月 150G、¥50/月 300G、¥100/月 600G 一直拉到 **旗舰版 ¥200/月 1.2T**（6 家中最高月付单档上限），如果你家里 Apple TV / 4K 电视天天挂着 Netflix 和 YouTube 4K，这套大流量月付或双源热备非常扎实（详见[可信云深度测评](/reviews/kexinyun-review/)）。
+- **#6 [可信云](/brands/kexinyun/)**（[官网直达](https://everett7623.kosingaff.com//#/?code=4PQnpXx6) · 优惠码 `kxy80`）：纯月付阶梯从 ¥15/月 60G、¥25/月 150G、¥50/月 300G、¥100/月 600G 一直拉到 **旗舰版 ¥200/月 1.2T**（6 家中最高月付单档上限），如果你家里 Apple TV / 4K 电视天天挂着 Netflix 和 YouTube 4K，这套大流量月付或双源热备非常扎实（详见[可信云深度测评](/reviews/kexinyun-review/)）。
 
 ---
 

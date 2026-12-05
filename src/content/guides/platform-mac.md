@@ -205,16 +205,16 @@ MacBook 独有的三个高频实战坑，排查起来其实有固定套路：
 MacBook 用户往往伴随“Mac + iPhone + iPad”多端联动，对机场的第一诉求通常是**跨设备在线数宽松、订阅格式同时兼容 Clash YAML 与通用/小火箭、以及日常文档/AI/代码拉取的稳定响应**。结合梯子宝典目前实录并核验的 6 家核心品牌（按排名先后），可以直接按你的 Mac 使用强度来选：
 
 - **移动轻办公 / 查资料 / 写文档 / 备用第二源（月用 50G–60G）**：
-  - 首选 **#1 [光年梯](/brands/guangnianti/)**（[官网直达（含推广标识）](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · 优惠码 `GNT80`），主打**限时年付小包 ¥89/年（每月 50G，首推）**，折合月均约 7.4 元，买来给 MacBook + iPhone 长期挂着查资料、跑 AI 接口几乎无负担；需要常规月付也有 ¥18/月 120G 的高额度基础档（见[光年梯测评](/reviews/guangnianti-review/)）。
-  - 并列首选 **#2 [极连云](/brands/jilianyun/)**（[官网直达（含推广标识）](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · 优惠码 `JLY888`），提供**限时年付套餐 ¥96/年（每月 60G，首推）**；如果你出差频繁、每月流量起伏极大，它家独家的**不限时套餐 ¥399/600G（用完为止）** 放在 Mac 里当长期流量池非常安心（见[极连云测评](/reviews/jilianyun-review/)）。
+  - 首选 **#1 [光年梯](/brands/guangnianti/)**（[官网直达](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · 优惠码 `GNT80`），主打**限时年付小包 ¥89/年（每月 50G，首推）**，折合月均约 7.4 元，买来给 MacBook + iPhone 长期挂着查资料、跑 AI 接口几乎无负担；需要常规月付也有 ¥18/月 120G 的高额度基础档（见[光年梯测评](/reviews/guangnianti-review/)）。
+  - 并列首选 **#2 [极连云](/brands/jilianyun/)**（[官网直达](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · 优惠码 `JLY888`），提供**限时年付套餐 ¥96/年（每月 60G，首推）**；如果你出差频繁、每月流量起伏极大，它家独家的**不限时套餐 ¥399/600G（用完为止）** 放在 Mac 里当长期流量池非常安心（见[极连云测评](/reviews/jilianyun-review/)）。
 - **主力全栈开发 / 每天高频 GitHub、Homebrew、AI 与高清视频（月用 120G–260G）**：
   - **#1 [光年梯](/brands/guangnianti/)**（优惠码 `GNT80`）的晋级版 ¥34/月 220G，或 **#2 [极连云](/brands/jilianyun/)**（优惠码 `JLY888`）的进阶套餐 ¥32/月 200G，都是性价比极其扎实的常规主力档；
-  - 偏爱纯月付节奏的用户，重点看 **#3 [快狸](/brands/kuaili/)**（[官网直达（含推广标识）](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · 优惠码 `kl888`），支持 ¥15/月 50G 先试水，主力直接上 **灵狸 ¥35/月 250G**（原价单价约 0.14 元/GB，在 30–40 元档里非常香，见[快狸测评](/reviews/kuaili-review/)）；
-  - 需要工整月付阶梯的可以看 **#4 [速界](/brands/sujie/)**（[官网直达（含推广标识）](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · 优惠码 `sujie888`），¥15/月 50G 入门，极速版 ¥25/月 130G、超速版 ¥50/月 260G，比同价位常规 100G 档多出 30% 冗余（见[速界测评](/reviews/sujie-review/)）；
-  - 预算略宽松想体验中端起步的，可配合优惠码 `xk808` 尝试 **#5 [边缘节点](/brands/bianyuan/)**（[官网直达（含推广标识）](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)），基础套餐 ¥25/月 100G 起步（其余高阶档位以官网为准，见[边缘节点测评](/reviews/bianyuan-review/)）。
+  - 偏爱纯月付节奏的用户，重点看 **#3 [快狸](/brands/kuaili/)**（[官网直达](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · 优惠码 `kl888`），支持 ¥15/月 50G 先试水，主力直接上 **灵狸 ¥35/月 250G**（原价单价约 0.14 元/GB，在 30–40 元档里非常香，见[快狸测评](/reviews/kuaili-review/)）；
+  - 需要工整月付阶梯的可以看 **#4 [速界](/brands/sujie/)**（[官网直达](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · 优惠码 `sujie888`），¥15/月 50G 入门，极速版 ¥25/月 130G、超速版 ¥50/月 260G，比同价位常规 100G 档多出 30% 冗余（见[速界测评](/reviews/sujie-review/)）；
+  - 预算略宽松想体验中端起步的，可配合优惠码 `xk808` 尝试 **#5 [边缘节点](/brands/bianyuan/)**（[官网直达](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)），基础套餐 ¥25/月 100G 起步（其余高阶档位以官网为准，见[边缘节点测评](/reviews/bianyuan-review/)）。
 - **重度 4K 影音、Docker 镜像与多台苹果设备全家共享（月用 450G–1.2T）**：
   - **#2 [极连云](/brands/jilianyun/)**（优惠码 `JLY888`）的旗舰套餐 ¥60/月 500G、尊享套餐 ¥122/月 1T；
   - **#1 [光年梯](/brands/guangnianti/)**（优惠码 `GNT80`）的专业版 ¥68/月 450G、至尊版 ¥130/月（具体流量以官网实时页为准）；
-  - **#6 [可信云](/brands/kexinyun/)**（[官网直达（含推广标识）](https://everett7623.kosingaff.com//#/?code=4PQnpXx6) · 优惠码 `kxy80`），纯月付阶梯非常线性——¥15/月 60G、¥25/月 150G、¥50/月 300G、¥100/月 600G，最高到 **旗舰版 ¥200/月 1.2T**，是目前 6 家中月付单档流量上限最高的方案，非常适合 Mac 工作站大流量月付主力或双源热备（见[可信云测评](/reviews/kexinyun-review/)）。
+  - **#6 [可信云](/brands/kexinyun/)**（[官网直达](https://everett7623.kosingaff.com//#/?code=4PQnpXx6) · 优惠码 `kxy80`），纯月付阶梯非常线性——¥15/月 60G、¥25/月 150G、¥50/月 300G、¥100/月 600G，最高到 **旗舰版 ¥200/月 1.2T**，是目前 6 家中月付单档流量上限最高的方案，非常适合 Mac 工作站大流量月付主力或双源热备（见[可信云测评](/reviews/kexinyun-review/)）。
 
 配置好 Mac 之后，如果你手里还有 iPhone 或 iPad，建议顺手看看[iOS 客户端全专题](/platform/ios/)；如果遇到订阅导入超时或 DNS 解析慢，可以直接对照[故障诊断手册](/troubleshooting/)逐项排查。

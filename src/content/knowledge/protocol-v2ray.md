@@ -293,12 +293,12 @@ vless://你的UUID@服务器IP:443?encryption=none&flow=xtls-rprx-vision&securit
 
 | 排名 | 品牌名称 | 核录套餐阶梯（打折前原价） | 专属优惠码 | 站内档案与直达 |
 | :--- | :--- | :--- | :--- | :--- |
-| **#1** | **光年梯** | **限时年付小包 ¥89/年（每月 50G，首推）**；基础 ¥18/月 120G；晋级 ¥34/月 220G；专业 ¥68/月 450G；至尊 ¥130/月（具体流量以官网实时页为准） | `GNT80` | [品牌档案](/brands/guangnianti/) · [官网直达（含推广标识）](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) |
-| **#2** | **极连云** | **限时年付 ¥96/年（每月 60G，首推）**；基础 ¥18/月 100G；进阶 ¥32/月 200G；旗舰 ¥60/月 500G；尊享 ¥122/月 1T；**不限时 ¥399/600G（用完为止）** | `JLY888` | [品牌档案](/brands/jilianyun/) · [官网直达（含推广标识）](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) |
-| **#3** | **快狸** | 基础 ¥15/月 50G；小狸 ¥22/月 100G；**灵狸 ¥35/月 250G**；夜狸 ¥95/月 500G；天狸 ¥180/月 1T | `kl888` | [品牌档案](/brands/kuaili/) · [官网直达（含推广标识）](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) |
-| **#4** | **速界** | 基础 ¥15/月 50G；**极速版 ¥25/月 130G**；超速版 ¥50/月 260G；光速版 ¥99/月 550G；跃迁版 ¥200/月 1T | `sujie888` | [品牌档案](/brands/sujie/) · [官网直达（含推广标识）](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) |
-| **#5** | **边缘节点** | 基础套餐 ¥25/月 100G 起步（其余高阶档位以官网实时页为准） | `xk808` | [品牌档案](/brands/bianyuan/) · [官网直达（含推广标识）](https://wep.edgenovaaff.com/#/?code=4wmwcLDL) |
-| **#6** | **可信云** | 月付小包 ¥15/月 60G；基础 ¥25/月 150G；标准 ¥50/月 300G；专业 ¥100/月 600G；**旗舰 ¥200/月 1.2T** | `kxy80` | [品牌档案](/brands/kexinyun/) · [官网直达（含推广标识）](https://everett7623.kosingaff.com//#/?code=4PQnpXx6) |
+| **#1** | **光年梯** | **限时年付小包 ¥89/年（每月 50G，首推）**；基础 ¥18/月 120G；晋级 ¥34/月 220G；专业 ¥68/月 450G；至尊 ¥130/月（具体流量以官网实时页为准） | `GNT80` | [品牌档案](/brands/guangnianti/) · [官网直达](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) |
+| **#2** | **极连云** | **限时年付 ¥96/年（每月 60G，首推）**；基础 ¥18/月 100G；进阶 ¥32/月 200G；旗舰 ¥60/月 500G；尊享 ¥122/月 1T；**不限时 ¥399/600G（用完为止）** | `JLY888` | [品牌档案](/brands/jilianyun/) · [官网直达](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) |
+| **#3** | **快狸** | 基础 ¥15/月 50G；小狸 ¥22/月 100G；**灵狸 ¥35/月 250G**；夜狸 ¥95/月 500G；天狸 ¥180/月 1T | `kl888` | [品牌档案](/brands/kuaili/) · [官网直达](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) |
+| **#4** | **速界** | 基础 ¥15/月 50G；**极速版 ¥25/月 130G**；超速版 ¥50/月 260G；光速版 ¥99/月 550G；跃迁版 ¥200/月 1T | `sujie888` | [品牌档案](/brands/sujie/) · [官网直达](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) |
+| **#5** | **边缘节点** | 基础套餐 ¥25/月 100G 起步（其余高阶档位以官网实时页为准） | `xk808` | [品牌档案](/brands/bianyuan/) · [官网直达](https://wep.edgenovaaff.com/#/?code=4wmwcLDL) |
+| **#6** | **可信云** | 月付小包 ¥15/月 60G；基础 ¥25/月 150G；标准 ¥50/月 300G；专业 ¥100/月 600G；**旗舰 ¥200/月 1.2T** | `kxy80` | [品牌档案](/brands/kexinyun/) · [官网直达](https://everett7623.kosingaff.com//#/?code=4PQnpXx6) |
 
 **结合不同使用画像的实在选法**：
 

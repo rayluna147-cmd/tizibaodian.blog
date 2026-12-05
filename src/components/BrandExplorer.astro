@@ -274,7 +274,7 @@ const stats = getBrandStats();
         ['流量覆盖区间', (b) => b.traffic],
         ['计费形态', (b) => b.trafficCycle],
         ['全部套餐档位数', (b) => `${b.plans.length} 档`],
-        ['官网通道', (b) => (b.affiliateUrl ? `<a href="${b.affiliateUrl}" target="_blank" rel="noopener noreferrer sponsored nofollow" style="color:var(--color-vermilion);text-decoration:underline;">直达官网 (sponsored) ↗</a>` : '—')],
+        ['官网通道', (b) => (b.affiliateUrl ? `<a href="${b.affiliateUrl}" target="_blank" rel="noopener noreferrer sponsored nofollow" style="color:var(--color-vermilion);text-decoration:underline;">直达官网 ↗</a>` : '—')],
       ];
 
       compareOut.innerHTML = `

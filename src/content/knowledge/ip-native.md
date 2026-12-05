@@ -241,25 +241,25 @@ relatedLinks:
 
 ### 1. 轻度备用、想极低成本先验货的：优先看 #1 光年梯 与 #2 极连云
 
-- **第 1 名：[光年梯](/brands/guangnianti/)**（[官网直达（含推广标识）](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · 优惠码 `GNT80` · [深度测评](/reviews/guangnianti-review/)）
+- **第 1 名：[光年梯](/brands/guangnianti/)**（[官网直达](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · 优惠码 `GNT80` · [深度测评](/reviews/guangnianti-review/)）
   光年梯目前排在本站第一位，核心原因非常实在：它的**限时年付小包原价只要 ¥89/年（每月 50G，首推）**，折算下来一个月原价才 7.4 元左右，叠加优惠码 `GNT80` 之后门槛低到几乎没有试错压力。如果你打算先测试手头客户端的分流、检查节点原生/解锁情况，或者想配一条常年在线的轻量备用线路，这个年付小包性价比非常突出。常规月付档位也很扎实：基础套餐原价 ¥18/月给 120G（同价位流量给得最足），往上还有晋级版 ¥34/月 220G、专业版 ¥68/月 450G 以及至尊版 ¥130/月（具体流量以官网实时页为准），从轻度试水到中重度追剧一条龙覆盖。
-- **第 2 名：[极连云](/brands/jilianyun/)**（[官网直达（含推广标识）](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · 优惠码 `JLY888` · [深度测评](/reviews/jilianyun-review/)）
+- **第 2 名：[极连云](/brands/jilianyun/)**（[官网直达](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · 优惠码 `JLY888` · [深度测评](/reviews/jilianyun-review/)）
   极连云排在第二，胜在**6 家里面产品线最全、覆盖人群最广**。它同样有百元内的首推年付小包——**限时年付套餐原价 ¥96/年（每月 60G）**；常规月付从基础 ¥18/月 100G、进阶 ¥32/月 200G，一路做到大流量极具杀伤力的旗舰 ¥60/月 500G 和尊享 ¥122/月 1T。更难得的是，它独家提供了**不限时套餐 ¥399/600G（用完为止）**，叠加优惠码 `JLY888`。如果你平时看剧不多、主要用来做链式代理前置或低频访问特定地区服务，不限时按量包省去了每个月流量清零的焦虑。
 
 ### 2. 偏好纯月付节奏、不想绑定年付的：重点对比 #3 快狸 与 #4 速界
 
 很多老玩家买机场有个铁律：“新机场头三个月绝不买年付，先月付跑通再说。”如果你也是这个流派，下面两家按月试错非常灵活：
 
-- **第 3 名：[快狸](/brands/kuaili/)**（[官网直达（含推广标识）](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · 优惠码 `kl888` · [深度测评](/reviews/kuaili-review/)）
+- **第 3 名：[快狸](/brands/kuaili/)**（[官网直达](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · 优惠码 `kl888` · [深度测评](/reviews/kuaili-review/)）
   快狸的基础套餐原价 ¥15/月 50G，花一杯奶茶钱就能把全套原生 IP 与流媒体解锁验个底朝天；往上还有小狸 ¥22/月 100G，以及在 30–40 元主力档里非常亮眼的**灵狸 ¥35/月 250G**（原价折合约 0.14 元/GB），重度用户则有夜狸 ¥95/月 500G 和天狸 ¥180/月 1T，结算记得填 `kl888`。
-- **第 4 名：[速界](/brands/sujie/)**（[官网直达（含推广标识）](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · 优惠码 `sujie888` · [深度测评](/reviews/sujie-review/)）
+- **第 4 名：[速界](/brands/sujie/)**（[官网直达](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · 优惠码 `sujie888` · [深度测评](/reviews/sujie-review/)）
   速界同样 ¥15/月 50G 起步，但它的中档阶梯切得非常工整且留有冗余：极速版 ¥25/月 130G（比市面上常见的 25 元 100G 多出 30G 缓冲，偶尔看几部 4K 电影不至于捉襟见肘）、超速版 ¥50/月 260G、光速版 ¥99/月 550G、跃迁版 ¥200/月 1T，配合优惠码 `sujie888` 适合按月平稳升级。
 
 ### 3. 预算略宽松或有纯月付超大流量刚需的：参考 #5 边缘节点 与 #6 可信云
 
-- **第 5 名：[边缘节点](/brands/bianyuan/)**（[官网直达（含推广标识）](https://wep.edgenovaaff.com/#/?code=4wmwcLDL) · 优惠码 `xk808` · [深度测评](/reviews/bianyuan-review/)）
+- **第 5 名：[边缘节点](/brands/bianyuan/)**（[官网直达](https://wep.edgenovaaff.com/#/?code=4wmwcLDL) · 优惠码 `xk808` · [深度测评](/reviews/bianyuan-review/)）
   目前本站公开核录到的是基础套餐 ¥25/月 100G（其余高阶档位以官网实时页为准）。由于起步门槛略高于前四家的 15–18 元入门档与百元内年付小包，目前排在第五，更适合预算稍宽裕、想配合 `xk808` 体验中端定位并自行测试节点质量的用户。
-- **第 6 名：[可信云](/brands/kexinyun/)**（[官网直达（含推广标识）](https://everett7623.kosingaff.com//#/?code=4PQnpXx6) · 优惠码 `kxy80` · [深度测评](/reviews/kexinyun-review/)）
+- **第 6 名：[可信云](/brands/kexinyun/)**（[官网直达](https://everett7623.kosingaff.com//#/?code=4PQnpXx6) · 优惠码 `kxy80` · [深度测评](/reviews/kexinyun-review/)）
   可信云虽然没有百元内年付小包和按量不限时套餐，但纯月付的线性大流量阶梯给得非常痛快：月付小包 ¥15/月 60G、基础版 ¥25/月 150G、标准版 ¥50/月 300G、专业版 ¥100/月 600G，一直顶到 **旗舰版 ¥200/月 1.2T**（6 家中月付流量上限最高）。叠加优惠码 `kxy80`，如果你是 4K 流媒体重度观影党或者需要第二家大流量双源备用，这个阶梯非常直白好算账。
 
 ---

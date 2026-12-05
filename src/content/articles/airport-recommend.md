@@ -131,7 +131,7 @@ relatedLinks:
 
 ### 第 1 名：光年梯 —— 极低门槛年付小包 + 同价位高流量月付的综合冠军
 
-- **官方直达**：[访问光年梯官网（含推广标识）](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY)
+- **官方直达**：[访问光年梯官网](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY)
 - **专属优惠码**：`GNT80`（结算页输入即可享对应折扣）
 - **核录打折前原价**：限时年付小包 **¥89/年（每月 50G，首推）**；基础套餐 ¥18/月 120G；晋级版 ¥34/月 220G；专业版 ¥68/月 450G；至尊版 ¥130/月（具体流量配额以官网实时页面为准）。
 - **深度档案与测评**：[光年梯品牌档案](/brands/guangnianti/) · [光年梯完整测评](/reviews/guangnianti-review/)
@@ -140,7 +140,7 @@ relatedLinks:
 
 ### 第 2 名：极连云 —— 6 家中产品形态最完整的“全能多面手”
 
-- **官方直达**：[访问极连云官网（含推广标识）](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)
+- **官方直达**：[访问极连云官网](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)
 - **专属优惠码**：`JLY888`
 - **核录打折前原价**：限时年付套餐 **¥96/年（每月 60G，首推）**；基础套餐 ¥18/月 100G；进阶套餐 ¥32/月 200G；旗舰套餐 ¥60/月 500G；尊享套餐 ¥122/月 1T；**不限时套餐 ¥399/600G（用完为止）**。
 - **深度档案与测评**：[极连云品牌档案](/brands/jilianyun/) · [极连云完整测评](/reviews/jilianyun-review/)
@@ -152,7 +152,7 @@ relatedLinks:
 
 ### 第 3 名：快狸 —— 纯月付党和中档主力的单价甜点
 
-- **官方直达**：[访问快狸官网（含推广标识）](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)
+- **官方直达**：[访问快狸官网](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)
 - **专属优惠码**：`kl888`
 - **核录打折前原价**：基础套餐 ¥15/月 50G；小狸 ¥22/月 100G；**灵狸 ¥35/月 250G**；夜狸 ¥95/月 500G；天狸 ¥180/月 1T。
 - **深度档案与测评**：[快狸品牌档案](/brands/kuaili/) · [快狸完整测评](/reviews/kuaili-review/)
@@ -161,7 +161,7 @@ relatedLinks:
 
 ### 第 4 名：速界 —— 阶梯工整、每档多给 30% 冗余的稳健月付派
 
-- **官方直达**：[访问速界官网（含推广标识）](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w)
+- **官方直达**：[访问速界官网](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w)
 - **专属优惠码**：`sujie888`
 - **核录打折前原价**：基础套餐 ¥15/月 50G；**极速版 ¥25/月 130G**；**超速版 ¥50/月 260G**；**光速版 ¥99/月 550G**；跃迁版 ¥200/月 1T。
 - **深度档案与测评**：[速界品牌档案](/brands/sujie/) · [速界完整测评](/reviews/sujie-review/)
@@ -170,7 +170,7 @@ relatedLinks:
 
 ### 第 5 名：边缘节点 —— 偏中端起步的克制型备选
 
-- **官方直达**：[访问边缘节点官网（含推广标识）](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)
+- **官方直达**：[访问边缘节点官网](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)
 - **专属优惠码**：`xk808`
 - **核录打折前原价**：基础套餐 ¥25/月 100G（其余高阶档位以官网实时页面为准）。
 - **深度档案与测评**：[边缘节点品牌档案](/brands/bianyuan/) · [边缘节点完整测评](/reviews/bianyuan-review/)
@@ -179,7 +179,7 @@ relatedLinks:
 
 ### 第 6 名：可信云 —— 纯月付大流量线性阶梯的“重度下载与双源备选”
 
-- **官方直达**：[访问可信云官网（含推广标识）](https://everett7623.kosingaff.com//#/?code=4PQnpXx6)
+- **官方直达**：[访问可信云官网](https://everett7623.kosingaff.com//#/?code=4PQnpXx6)
 - **专属优惠码**：`kxy80`
 - **核录打折前原价**：月付小包 ¥15/月 60G；基础版 ¥25/月 150G；标准版 ¥50/月 300G；专业版 ¥100/月 600G；**旗舰版 ¥200/月 1.2T**。
 - **深度档案与测评**：[可信云品牌档案](/brands/kexinyun/) · [可信云完整测评](/reviews/kexinyun-review/)
