@@ -88,7 +88,32 @@ if (/brand-0[1-6]/.test(sitemap0)) {
   errors++;
 }
 
-console.log(`[BUILD AUDIT] Verified ${htmlFiles.length} generated HTML pages + ${requiredFiles.length} SEO/search artifacts.`);
+// Check every internal <a href="/..."> link across all generated HTML pages
+let totalInternalLinks = 0;
+let brokenLinks = 0;
+for (const file of htmlFiles) {
+  const rel = path.relative(distDir, file).replace(/\\/g, '/');
+  const html = fs.readFileSync(file, 'utf8');
+  const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  for (const raw of hrefs) {
+    if (!raw.startsWith('/') || raw.startsWith('//')) continue;
+    const clean = raw.split('#')[0].split('?')[0];
+    if (!clean) continue;
+    totalInternalLinks++;
+    const candidates = [
+      path.join(distDir, clean),
+      path.join(distDir, clean, 'index.html'),
+      path.join(distDir, clean.replace(/\/$/, '') + '.html'),
+    ];
+    if (!candidates.some((c) => fs.existsSync(c) && fs.statSync(c).isFile())) {
+      console.error(`[LINK ERROR] Broken internal link in ${rel} -> ${raw}`);
+      brokenLinks++;
+      errors++;
+    }
+  }
+}
+
+console.log(`[BUILD AUDIT] Verified ${htmlFiles.length} generated HTML pages, ${totalInternalLinks} internal links (${brokenLinks} broken), + ${requiredFiles.length} SEO/search artifacts.`);
 if (errors > 0) {
   console.error(`[BUILD AUDIT] Failed with ${errors} error(s).`);
   process.exit(1);

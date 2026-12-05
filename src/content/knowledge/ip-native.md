@@ -166,7 +166,7 @@ relatedLinks:
 
 打开 `browserleaks.com/dns` 和 `browserleaks.com/webrtc` 扫一眼：
 - 如果 DNS 服务器列表里赫然躺着中国电信、中国联通或中国移动的本地 DNS 地址，说明你的客户端没有启用 Fake-IP 或远程 DNS 解析，流媒体平台一眼就看出你在国内却挂着海外 IP；
-- 解决思路很简单：在 [Clash Verge Rev](/clients/clash-verge/) 或 sing-box 中切换到 **TUN 模式 + Fake-IP**，把海外域名的解析权彻底交给远端落地机。如果你对这几个底层名词还不熟，强烈建议看完这篇顺手翻一下 [代理网络基础知识库](/knowledge/network-fundamentals/)。
+- 解决思路很简单：在 [Clash Verge Rev](/clients/clash-verge/) 或 sing-box 中切换到 **TUN 模式 + Fake-IP**，把海外域名的解析权彻底交给远端落地机。如果你对这几个底层名词还不熟，强烈建议看完这篇顺手翻一下 [代理网络基础知识库](/knowledge/)。
 
 ---
 
