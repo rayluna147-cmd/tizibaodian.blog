@@ -1,0 +1,13 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F2EFE7" />
+  <rect x="40" y="40" width="1120" height="550" stroke="#171717" stroke-width="3" />
+  <line x1="40" y1="120" x2="1160" y2="120" stroke="#171717" stroke-width="1.5" />
+  <line x1="40" y1="510" x2="1160" y2="510" stroke="#D4CDBF" stroke-width="1.5" />
+  <rect x="40" y="40" width="14" height="550" fill="#C83B2D" />
+  <text x="90" y="92" fill="#77756E" font-family="monospace" font-size="22" letter-spacing="3">TIZI BAODIAN · THE NETWORK FIELD GUIDE · 2026</text>
+  <text x="90" y="240" fill="#C83B2D" font-family="serif" font-size="78" font-weight="700">机场推荐</text>
+  <text x="90" y="335" fill="#171717" font-family="serif" font-size="56" font-weight="700">2026 稳定机场、性价比机场与选择指南</text>
+  <text x="90" y="425" fill="#54524C" font-family="sans-serif" font-size="28">品牌评测 · 套餐价格对比 · 中转/BGP/IPLC/IEPL · Clash / 小火箭 / sing-box</text>
+  <text x="90" y="560" fill="#171717" font-family="monospace" font-size="24" font-weight="700">https://tizibaodian.blog</text>
+  <text x="960" y="560" fill="#C83B2D" font-family="serif" font-size="28" font-weight="700">梯子宝典</text>
+</svg>

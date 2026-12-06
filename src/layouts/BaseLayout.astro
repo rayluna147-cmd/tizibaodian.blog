@@ -20,6 +20,7 @@ interface Props {
   schemas?: Record<string, unknown>[];
   showReadingProgress?: boolean;
   ogType?: 'website' | 'article';
+  ogImage?: string;
 }
 
 const {
@@ -30,6 +31,7 @@ const {
   schemas = [],
   showReadingProgress = false,
   ogType = 'website',
+  ogImage = `${SITE.domain}/images/og-cover.svg`,
 } = Astro.props;
 
 const canonicalUrl = getCanonicalUrl(canonicalPath);
@@ -58,11 +60,13 @@ const allSchemas = [buildOrganizationSchema(), buildWebSiteSchema(), ...schemas]
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Structured Data (JSON-LD) -->
     {allSchemas.map((schema) => (
