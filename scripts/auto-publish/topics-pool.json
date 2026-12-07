@@ -1,26 +1,268 @@
 [
-  { "slug": "clash-verge-dns-leak-fix", "track": "client_ai", "title": "Clash Verge Rev 防止 DNS 泄漏与 Fake-IP 分流实战排查指南", "keywords": ["Clash Verge DNS泄漏", "Fake-IP配置", "Mihomo DNS分流"], "published": false },
-  { "slug": "claude-account-ip-isolation", "track": "client_ai", "title": "Claude 与 ChatGPT 防封号节点策略：客户端固定地区分流实战", "keywords": ["Claude防封号", "ChatGPT节点分流", "AI代理规则"], "published": false },
-  { "slug": "shadowrocket-config-ruleset-guide", "track": "client_ai", "title": "Shadowrocket 小火箭自定义分流规则与模块配置全解（防国内绕路）", "keywords": ["小火箭分流规则", "Shadowrocket配置", "iOS代理分流"], "published": false },
-  { "slug": "sing-box-srs-ruleset-migration", "track": "client_ai", "title": "sing-box 二进制规则集（.srs）迁移与低内存运行优化实操", "keywords": ["sing-box规则集", "srs规则", "sing-box内存优化"], "published": false },
-  { "slug": "airport-annual-vs-monthly-pitfalls", "track": "pitfall", "title": "机场年付小包还是按月付费？算清沉没成本与 6 家实测档位对比", "keywords": ["机场年付避坑", "机场月付推荐", "光年梯年付小包"], "published": false },
-  { "slug": "fake-iplc-line-identification", "track": "pitfall", "title": "如何识破“伪专线”与高倍率陷阱？普通用户三招辨别真假中转", "keywords": ["伪IPLC识别", "机场倍率陷阱", "中转机场避坑"], "published": false },
-  { "slug": "cursor-copilot-terminal-proxy-guide", "track": "client_ai", "title": "Cursor、GitHub Copilot 与终端命令行代理接管：TUN 与环境变量全配法", "keywords": ["Cursor代理配置", "终端走代理", "TUN模式开发"], "published": false },
-  { "slug": "netflix-disney-4k-unlock-guide", "track": "client_ai", "title": "Netflix 非自制剧与 Disney+ 4K 解锁排障：原生 IP 与地区分流技巧", "keywords": ["Netflix解锁教程", "Disney+报错83", "流媒体分流"], "published": false },
-  { "slug": "v2rayn-multi-core-switch-guide", "track": "client_ai", "title": "v2rayN 在 Xray-core 与 sing-box 双内核间切换及 Hysteria2 适配实录", "keywords": ["v2rayN切换内核", "v2rayN sing-box", "Hysteria2配置"], "published": false },
-  { "slug": "mac-apple-silicon-proxy-setup", "track": "client_ai", "title": "Apple Silicon Mac（M1–M4）代理客户端选型、Homebrew 与 Docker 加速实战", "keywords": ["Mac代理配置", "M芯片Clash Verge", "Docker代理"], "published": false },
-  { "slug": "peak-hour-udp-qos-troubleshooting", "track": "pitfall", "title": "晚上 9 点断流掉速怎么办？运营商 UDP QoS 限速识别与协议切换指南", "keywords": ["晚高峰断流", "UDP QoS限速", "Hysteria2掉速"], "published": false },
-  { "slug": "shared-subscription-security-pitfalls", "track": "pitfall", "title": "机场订阅链接泄露与野鸡订阅转换站风险：账号止损与安全习惯清单", "keywords": ["订阅链接泄露", "订阅转换风险", "重置订阅"], "published": false },
-  { "slug": "android-hyperos-harmonyos-keepalive", "track": "client_ai", "title": "小米澎湃 OS 与华为鸿蒙系统代理防杀后台：v2rayNG 保活与分应用配置", "keywords": ["安卓代理保活", "澎湃OS断流", "v2rayNG分应用"], "published": false },
-  { "slug": "gemini-region-unlock-playbook", "track": "client_ai", "title": "Google Gemini 地区限制解除与浏览器语言/节点一致性配置指南", "keywords": ["Gemini地区限制", "Gemini节点设置", "Google账号归属"], "published": false },
-  { "slug": "stash-override-apple-tv-guide", "track": "client_ai", "title": "Stash Override 覆写规则与 Apple TV 4K 流媒体分流部署实操", "keywords": ["Stash覆写教程", "Apple TV代理", "iOS Clash分流"], "published": false },
-  { "slug": "wsl2-mirrored-networking-proxy", "track": "client_ai", "title": "Windows 11 WSL2 镜像网络模式共享宿主机代理：彻底告别 localhost 超时", "keywords": ["WSL2代理", "Win11镜像网络", "Clash Verge WSL"], "published": false },
-  { "slug": "one-yuan-airport-truth-and-backup", "track": "pitfall", "title": "低价“一元机场”为何频繁跑路？用 15–18 元合理预算搭建主备双源方案", "keywords": ["一元机场避坑", "备用机场搭配", "双源容灾"], "published": false },
-  { "slug": "multi-device-online-ip-limit-guide", "track": "pitfall", "title": "机场“限制同时在线 IP 数”避坑：手机电脑平板多人共享怎么算不封号", "keywords": ["同时在线IP限制", "机场设备数", "家庭共享代理"], "published": false },
-  { "slug": "mihomo-dialer-proxy-residential-chain", "track": "client_ai", "title": "Mihomo 链式代理（dialer-proxy）实战：高速专线前置 + 洁净住宅 IP 落地", "keywords": ["链式代理教程", "dialer-proxy", "静态住宅落地"], "published": false },
-  { "slug": "linux-headless-sing-box-systemd", "track": "client_ai", "title": "Ubuntu / Debian 无头服务器部署 sing-box systemd 守护进程与安全端口隔离", "keywords": ["Linux sing-box", "systemd代理", "服务器代理安全"], "published": false },
-  { "slug": "quantumult-x-regex-node-filter", "track": "client_ai", "title": "Quantumult X 节点正则过滤与自动剔除高倍率节点配置技巧", "keywords": ["圈X正则过滤", "Quantumult X策略组", "屏蔽高倍率节点"], "published": false },
-  { "slug": "cfw-residual-cleanup-migration", "track": "client_ai", "title": "卸载 Clash for Windows 后无法上网？残留系统代理与旧服务彻底清理教程", "keywords": ["卸载CFW断网", "Clash残留清理", "系统代理重置"], "published": false },
-  { "slug": "traffic-sudden-spike-audit", "track": "pitfall", "title": "一天莫名其妙跑掉 20GB 机场流量？iCloud、Steam 与全局模式偷跑排查", "keywords": ["机场流量偷跑", "流量消耗太快", "规则模式排查"], "published": false },
-  { "slug": "six-brands-budget-matching-matrix", "track": "pitfall", "title": "从每月 7 元到 200 元：光年梯、极连云、快狸、速界、边缘节点与可信云选档账本", "keywords": ["6家机场对比", "光年梯极连云对比", "机场省钱攻略"], "published": false }
+  {
+    "slug": "clash-verge-dns-leak-fix",
+    "track": "client_ai",
+    "title": "Clash Verge Rev 防止 DNS 泄漏与 Fake-IP 分流实战排查指南",
+    "keywords": [
+      "Clash Verge DNS泄漏",
+      "Fake-IP配置",
+      "Mihomo DNS分流"
+    ],
+    "published": true,
+    "publishedAt": "2026-12-07"
+  },
+  {
+    "slug": "claude-account-ip-isolation",
+    "track": "client_ai",
+    "title": "Claude 与 ChatGPT 防封号节点策略：客户端固定地区分流实战",
+    "keywords": [
+      "Claude防封号",
+      "ChatGPT节点分流",
+      "AI代理规则"
+    ],
+    "published": true,
+    "publishedAt": "2026-12-07"
+  },
+  {
+    "slug": "shadowrocket-config-ruleset-guide",
+    "track": "client_ai",
+    "title": "Shadowrocket 小火箭自定义分流规则与模块配置全解（防国内绕路）",
+    "keywords": [
+      "小火箭分流规则",
+      "Shadowrocket配置",
+      "iOS代理分流"
+    ],
+    "published": false
+  },
+  {
+    "slug": "sing-box-srs-ruleset-migration",
+    "track": "client_ai",
+    "title": "sing-box 二进制规则集（.srs）迁移与低内存运行优化实操",
+    "keywords": [
+      "sing-box规则集",
+      "srs规则",
+      "sing-box内存优化"
+    ],
+    "published": false
+  },
+  {
+    "slug": "airport-annual-vs-monthly-pitfalls",
+    "track": "pitfall",
+    "title": "机场年付小包还是按月付费？算清沉没成本与 6 家实测档位对比",
+    "keywords": [
+      "机场年付避坑",
+      "机场月付推荐",
+      "光年梯年付小包"
+    ],
+    "published": false
+  },
+  {
+    "slug": "fake-iplc-line-identification",
+    "track": "pitfall",
+    "title": "如何识破“伪专线”与高倍率陷阱？普通用户三招辨别真假中转",
+    "keywords": [
+      "伪IPLC识别",
+      "机场倍率陷阱",
+      "中转机场避坑"
+    ],
+    "published": false
+  },
+  {
+    "slug": "cursor-copilot-terminal-proxy-guide",
+    "track": "client_ai",
+    "title": "Cursor、GitHub Copilot 与终端命令行代理接管：TUN 与环境变量全配法",
+    "keywords": [
+      "Cursor代理配置",
+      "终端走代理",
+      "TUN模式开发"
+    ],
+    "published": false
+  },
+  {
+    "slug": "netflix-disney-4k-unlock-guide",
+    "track": "client_ai",
+    "title": "Netflix 非自制剧与 Disney+ 4K 解锁排障：原生 IP 与地区分流技巧",
+    "keywords": [
+      "Netflix解锁教程",
+      "Disney+报错83",
+      "流媒体分流"
+    ],
+    "published": false
+  },
+  {
+    "slug": "v2rayn-multi-core-switch-guide",
+    "track": "client_ai",
+    "title": "v2rayN 在 Xray-core 与 sing-box 双内核间切换及 Hysteria2 适配实录",
+    "keywords": [
+      "v2rayN切换内核",
+      "v2rayN sing-box",
+      "Hysteria2配置"
+    ],
+    "published": false
+  },
+  {
+    "slug": "mac-apple-silicon-proxy-setup",
+    "track": "client_ai",
+    "title": "Apple Silicon Mac（M1–M4）代理客户端选型、Homebrew 与 Docker 加速实战",
+    "keywords": [
+      "Mac代理配置",
+      "M芯片Clash Verge",
+      "Docker代理"
+    ],
+    "published": false
+  },
+  {
+    "slug": "peak-hour-udp-qos-troubleshooting",
+    "track": "pitfall",
+    "title": "晚上 9 点断流掉速怎么办？运营商 UDP QoS 限速识别与协议切换指南",
+    "keywords": [
+      "晚高峰断流",
+      "UDP QoS限速",
+      "Hysteria2掉速"
+    ],
+    "published": false
+  },
+  {
+    "slug": "shared-subscription-security-pitfalls",
+    "track": "pitfall",
+    "title": "机场订阅链接泄露与野鸡订阅转换站风险：账号止损与安全习惯清单",
+    "keywords": [
+      "订阅链接泄露",
+      "订阅转换风险",
+      "重置订阅"
+    ],
+    "published": false
+  },
+  {
+    "slug": "android-hyperos-harmonyos-keepalive",
+    "track": "client_ai",
+    "title": "小米澎湃 OS 与华为鸿蒙系统代理防杀后台：v2rayNG 保活与分应用配置",
+    "keywords": [
+      "安卓代理保活",
+      "澎湃OS断流",
+      "v2rayNG分应用"
+    ],
+    "published": false
+  },
+  {
+    "slug": "gemini-region-unlock-playbook",
+    "track": "client_ai",
+    "title": "Google Gemini 地区限制解除与浏览器语言/节点一致性配置指南",
+    "keywords": [
+      "Gemini地区限制",
+      "Gemini节点设置",
+      "Google账号归属"
+    ],
+    "published": false
+  },
+  {
+    "slug": "stash-override-apple-tv-guide",
+    "track": "client_ai",
+    "title": "Stash Override 覆写规则与 Apple TV 4K 流媒体分流部署实操",
+    "keywords": [
+      "Stash覆写教程",
+      "Apple TV代理",
+      "iOS Clash分流"
+    ],
+    "published": false
+  },
+  {
+    "slug": "wsl2-mirrored-networking-proxy",
+    "track": "client_ai",
+    "title": "Windows 11 WSL2 镜像网络模式共享宿主机代理：彻底告别 localhost 超时",
+    "keywords": [
+      "WSL2代理",
+      "Win11镜像网络",
+      "Clash Verge WSL"
+    ],
+    "published": false
+  },
+  {
+    "slug": "one-yuan-airport-truth-and-backup",
+    "track": "pitfall",
+    "title": "低价“一元机场”为何频繁跑路？用 15–18 元合理预算搭建主备双源方案",
+    "keywords": [
+      "一元机场避坑",
+      "备用机场搭配",
+      "双源容灾"
+    ],
+    "published": false
+  },
+  {
+    "slug": "multi-device-online-ip-limit-guide",
+    "track": "pitfall",
+    "title": "机场“限制同时在线 IP 数”避坑：手机电脑平板多人共享怎么算不封号",
+    "keywords": [
+      "同时在线IP限制",
+      "机场设备数",
+      "家庭共享代理"
+    ],
+    "published": false
+  },
+  {
+    "slug": "mihomo-dialer-proxy-residential-chain",
+    "track": "client_ai",
+    "title": "Mihomo 链式代理（dialer-proxy）实战：高速专线前置 + 洁净住宅 IP 落地",
+    "keywords": [
+      "链式代理教程",
+      "dialer-proxy",
+      "静态住宅落地"
+    ],
+    "published": false
+  },
+  {
+    "slug": "linux-headless-sing-box-systemd",
+    "track": "client_ai",
+    "title": "Ubuntu / Debian 无头服务器部署 sing-box systemd 守护进程与安全端口隔离",
+    "keywords": [
+      "Linux sing-box",
+      "systemd代理",
+      "服务器代理安全"
+    ],
+    "published": false
+  },
+  {
+    "slug": "quantumult-x-regex-node-filter",
+    "track": "client_ai",
+    "title": "Quantumult X 节点正则过滤与自动剔除高倍率节点配置技巧",
+    "keywords": [
+      "圈X正则过滤",
+      "Quantumult X策略组",
+      "屏蔽高倍率节点"
+    ],
+    "published": false
+  },
+  {
+    "slug": "cfw-residual-cleanup-migration",
+    "track": "client_ai",
+    "title": "卸载 Clash for Windows 后无法上网？残留系统代理与旧服务彻底清理教程",
+    "keywords": [
+      "卸载CFW断网",
+      "Clash残留清理",
+      "系统代理重置"
+    ],
+    "published": false
+  },
+  {
+    "slug": "traffic-sudden-spike-audit",
+    "track": "pitfall",
+    "title": "一天莫名其妙跑掉 20GB 机场流量？iCloud、Steam 与全局模式偷跑排查",
+    "keywords": [
+      "机场流量偷跑",
+      "流量消耗太快",
+      "规则模式排查"
+    ],
+    "published": false
+  },
+  {
+    "slug": "six-brands-budget-matching-matrix",
+    "track": "pitfall",
+    "title": "从每月 7 元到 200 元：光年梯、极连云、快狸、速界、边缘节点与可信云选档账本",
+    "keywords": [
+      "6家机场对比",
+      "光年梯极连云对比",
+      "机场省钱攻略"
+    ],
+    "published": false
+  }
 ]
