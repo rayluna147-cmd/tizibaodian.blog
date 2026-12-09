@@ -32,7 +32,8 @@
       "Shadowrocket配置",
       "iOS代理分流"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-09"
   },
   {
     "slug": "sing-box-srs-ruleset-migration",
@@ -43,7 +44,8 @@
       "srs规则",
       "sing-box内存优化"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-09"
   },
   {
     "slug": "airport-annual-vs-monthly-pitfalls",
