@@ -56,7 +56,8 @@
       "机场月付推荐",
       "光年梯年付小包"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-12"
   },
   {
     "slug": "fake-iplc-line-identification",
@@ -67,7 +68,8 @@
       "机场倍率陷阱",
       "中转机场避坑"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-12"
   },
   {
     "slug": "cursor-copilot-terminal-proxy-guide",
