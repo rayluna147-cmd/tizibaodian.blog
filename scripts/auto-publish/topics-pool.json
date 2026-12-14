@@ -80,7 +80,8 @@
       "终端走代理",
       "TUN模式开发"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-14"
   },
   {
     "slug": "netflix-disney-4k-unlock-guide",
@@ -91,7 +92,8 @@
       "Disney+报错83",
       "流媒体分流"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-14"
   },
   {
     "slug": "v2rayn-multi-core-switch-guide",
