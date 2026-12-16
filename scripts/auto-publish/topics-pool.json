@@ -104,7 +104,8 @@
       "v2rayN sing-box",
       "Hysteria2配置"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-16"
   },
   {
     "slug": "mac-apple-silicon-proxy-setup",
@@ -115,7 +116,8 @@
       "M芯片Clash Verge",
       "Docker代理"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-16"
   },
   {
     "slug": "peak-hour-udp-qos-troubleshooting",
