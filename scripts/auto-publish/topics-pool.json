@@ -128,7 +128,8 @@
       "UDP QoS限速",
       "Hysteria2掉速"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-19"
   },
   {
     "slug": "shared-subscription-security-pitfalls",
@@ -139,7 +140,8 @@
       "订阅转换风险",
       "重置订阅"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-19"
   },
   {
     "slug": "android-hyperos-harmonyos-keepalive",
