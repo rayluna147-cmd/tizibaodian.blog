@@ -152,7 +152,8 @@
       "澎湃OS断流",
       "v2rayNG分应用"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-21"
   },
   {
     "slug": "gemini-region-unlock-playbook",
@@ -163,7 +164,8 @@
       "Gemini节点设置",
       "Google账号归属"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-21"
   },
   {
     "slug": "stash-override-apple-tv-guide",
