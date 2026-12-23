@@ -176,7 +176,8 @@
       "Apple TV代理",
       "iOS Clash分流"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-23"
   },
   {
     "slug": "wsl2-mirrored-networking-proxy",
@@ -187,7 +188,8 @@
       "Win11镜像网络",
       "Clash Verge WSL"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-23"
   },
   {
     "slug": "one-yuan-airport-truth-and-backup",
