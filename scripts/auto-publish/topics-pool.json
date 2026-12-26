@@ -200,7 +200,8 @@
       "备用机场搭配",
       "双源容灾"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-26"
   },
   {
     "slug": "multi-device-online-ip-limit-guide",
@@ -211,7 +212,8 @@
       "机场设备数",
       "家庭共享代理"
     ],
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-26"
   },
   {
     "slug": "mihomo-dialer-proxy-residential-chain",
